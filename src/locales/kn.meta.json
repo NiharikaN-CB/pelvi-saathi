@@ -783,6 +783,362 @@
     "reviewed": false,
     "safetyCritical": true
   },
+  "data.browserStorage.body": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.browserStorage.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.erase.button": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.confirm": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.continue": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.done": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.failed": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.intro": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.items.checkins": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.items.drafts": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.items.participants": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.items.settings": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.items.ticks": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.items.visits": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.keepsApp": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.noUndo": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.step1Lead": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.step1Title": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.step2Lead": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.step2Title": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.title": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.erase.working": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "data.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fieldHeader": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.appVersion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.contentVersion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.createdAt": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.daysPractisedReported": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.id": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.notes": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.outcome": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.participantCode": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.symptomChange": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.warningNone": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.warningSigns": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.checkins.weekNumber": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.drafts.data": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.drafts.id": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.drafts.step": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.drafts.updatedAt": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.participants.code": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.participants.createdAt": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.participants.firstVisitId": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.participants.planStartDate": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.participants.status": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.settings.key": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.settings.value": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.trackerTicks.date": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.trackerTicks.participantCode": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.trackerTicks.session": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.trackerTicks.tickedAt": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.answers": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.appVersion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.cardsShown": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.completedAt": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.consent": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.contentVersion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.coverCleaned": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.createdAt": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.educationCompleted": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.id": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.outcome": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.participantCode": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.seatUsed": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.type": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.warningNone": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.fields.visits.warningSigns": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.meaningHeader": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.notes.backup": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.notes.clearing": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.notes.device": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.notes.shared": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.notesTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.recordCount": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.statement": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.storedIntro": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.storedTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.checkins.purpose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.checkins.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.drafts.purpose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.drafts.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.participants.purpose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.participants.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.settings.purpose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.settings.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.trackerTicks.purpose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.trackerTicks.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.visits.purpose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "data.tables.visits.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
   "error.body": {
     "reviewed": false,
     "safetyCritical": false

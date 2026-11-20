@@ -420,5 +420,132 @@
       "ribbon": "DEMO MODE",
       "participant": "Demo participant"
     }
+  },
+  "data": {
+    "eyebrow": "Privacy by default",
+    "statement": "Data stays on this device. No names, phone numbers or photos are collected. Nothing is sent over the internet.",
+    "storedTitle": "What is stored",
+    "storedIntro": "This list is made from the app's storage design, so it always matches what is saved.",
+    "fieldHeader": "Field",
+    "meaningHeader": "What it holds",
+    "recordCount": "Records on this device: {{count}}",
+    "tables": {
+      "settings": {
+        "title": "Settings",
+        "purpose": "Choices for this app on this device."
+      },
+      "drafts": {
+        "title": "Unfinished visits",
+        "purpose": "Keeps answers safe if the page is refreshed. Deleted when the visit is finished or ended."
+      },
+      "participants": {
+        "title": "Participants",
+        "purpose": "One row for each woman given a 12-week plan, identified only by a code."
+      },
+      "visits": {
+        "title": "Visits",
+        "purpose": "One row for each finished first visit."
+      },
+      "trackerTicks": {
+        "title": "Tracker ticks",
+        "purpose": "One row for each ticked practice session."
+      },
+      "checkins": {
+        "title": "Check-ins",
+        "purpose": "One row for each follow-up check-in."
+      }
+    },
+    "fields": {
+      "settings": {
+        "key": "Name of the setting (for example, whether demo figures show on the dashboard)",
+        "value": "On or off"
+      },
+      "drafts": {
+        "id": "Random visit ID, not linked to who she is",
+        "step": "The step the unfinished visit reached",
+        "data": "Answers so far: privacy checks, Yes/No answers, warning signs, seat and card steps",
+        "updatedAt": "When the unfinished visit was last changed"
+      },
+      "participants": {
+        "code": "Participant code, for example PS-7KXQ (no name)",
+        "createdAt": "When the plan was issued",
+        "planStartDate": "Plan start date",
+        "status": "Active, Completed, Referred or Stopped",
+        "firstVisitId": "ID of the visit where the plan was issued"
+      },
+      "visits": {
+        "id": "Random visit ID",
+        "type": "Type of visit (first visit)",
+        "createdAt": "When the visit started",
+        "completedAt": "When the visit was finished",
+        "consent": "She agreed to continue (only visits with consent are saved)",
+        "answers": "Yes/No answers to the 3 questions",
+        "warningSigns": "Warning signs that were ticked, if any",
+        "warningNone": "Whether \"None of these signs\" was ticked",
+        "outcome": "Next step: proceed, seek assessment or refer",
+        "seatUsed": "Whether the seat was used or not available",
+        "coverCleaned": "Whether the seat cover was cleaned before use",
+        "cardsShown": "Whether the picture cards were shown",
+        "educationCompleted": "Whether exercise education was completed",
+        "participantCode": "Participant code, if a plan was issued",
+        "appVersion": "App version used (for audit)",
+        "contentVersion": "Content version used (for audit)"
+      },
+      "trackerTicks": {
+        "participantCode": "Participant code",
+        "date": "Day of the plan",
+        "session": "Morning, afternoon or evening session",
+        "tickedAt": "When the session was ticked"
+      },
+      "checkins": {
+        "id": "Random check-in ID",
+        "participantCode": "Participant code",
+        "createdAt": "When the check-in happened",
+        "weekNumber": "Week of the plan",
+        "daysPractisedReported": "Days practised, as reported from the paper tracker",
+        "symptomChange": "Better, about the same, worse or not sure",
+        "warningSigns": "Warning signs ticked at the check-in, if any",
+        "warningNone": "Whether \"None of these signs\" was ticked",
+        "notes": "Items ticked from the fixed \"Anything to note?\" list",
+        "outcome": "Continue, refer or refer for review",
+        "appVersion": "App version used (for audit)",
+        "contentVersion": "Content version used (for audit)"
+      }
+    },
+    "browserStorage": {
+      "title": "Browser storage",
+      "body": "The chosen language is kept in this browser's local storage. Nothing else is kept there."
+    },
+    "notesTitle": "Storage notes",
+    "notes": {
+      "device": "Data is kept in this browser, on this device only.",
+      "clearing": "Clearing browser data, uninstalling the app, or using another browser or device will remove or hide it.",
+      "backup": "There is no backup in this version.",
+      "shared": "Anyone using this device and browser can open these records, so end visits when finished."
+    },
+    "erase": {
+      "title": "Erase all data",
+      "intro": "Permanently remove every PelviSathi record from this device.",
+      "button": "Erase all data",
+      "step1Title": "Erase all data on this device?",
+      "step1Lead": "This will permanently erase:",
+      "items": {
+        "visits": "All visits",
+        "participants": "All participants",
+        "ticks": "All tracker ticks",
+        "checkins": "All check-ins",
+        "drafts": "Unfinished visit drafts",
+        "settings": "Settings (language and demo toggle)"
+      },
+      "keepsApp": "The app itself and its offline copy stay installed. They contain no personal data.",
+      "noUndo": "This cannot be undone.",
+      "continue": "Continue",
+      "step2Title": "Are you sure?",
+      "step2Lead": "Every record listed will be erased now.",
+      "confirm": "Yes, erase everything",
+      "working": "Erasing…",
+      "done": "All data on this device has been erased",
+      "failed": "The data could not be erased. Please try again."
+    }
   }
 }

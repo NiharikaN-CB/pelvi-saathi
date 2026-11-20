@@ -1,22 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { act, cleanup, render, screen, within } from "@testing-library/react";
-import { RouterProvider, createMemoryHistory, createRouter } from "@tanstack/react-router";
+import { act, cleanup, screen, within } from "@testing-library/react";
 
-import { routeTree } from "@/routeTree.gen";
+import { renderApp } from "./renderApp";
 import { setLanguage, type Language } from "@/i18n";
 import en from "@/locales/en.json";
 
-async function renderAt(path: string) {
-  const router = createRouter({
-    routeTree,
-    history: createMemoryHistory({ initialEntries: [path] }),
-  });
-  await act(async () => {
-    render(<RouterProvider router={router} />);
-    await router.load();
-  });
-  return router;
-}
+const renderAt = renderApp;
 
 afterEach(async () => {
   cleanup();

@@ -30,7 +30,7 @@
     "rules": [
       { "id": "warning-sign", "when": { "anyWarningSign": true }, "outcome": "refer", "setStatus": "referred", "reasonKey": "content.warningSigns.referral" },
       { "id": "worse", "when": { "symptomChange": "worse" }, "outcome": "refer", "setStatus": "referred", "reasonKey": "content.checkin.outcomes.refer.worse" },
-      { "id": "no-change", "when": { "symptomChange": "same", "weekAtLeast": "noChangeReferralWeek" }, "outcome": "refer_review", "setStatus": null, "reasonKey": "content.checkin.outcomes.referReview.body", "whenThresholdUnset": "recommend-with-worker-confirmation" }
+      { "id": "no-change", "when": { "symptomChange": "same", "weekAtLeast": "noChangeReferralWeek" }, "outcome": "refer_review", "setStatus": "referred", "reasonKey": "content.checkin.outcomes.referReview.body", "whenThresholdUnset": "recommend-with-worker-confirmation" }
     ],
     "default": { "outcome": "continue", "setStatus": null, "reasonKey": "content.checkin.outcomes.continue.body" },
     "outcomes": {

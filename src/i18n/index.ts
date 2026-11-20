@@ -78,6 +78,11 @@ export async function setLanguage(lng: Language) {
   }
 }
 
+/** Returns to the source language without saving a preference (used after "Erase all data"). */
+export async function resetLanguage() {
+  await i18n.changeLanguage(SOURCE_LANGUAGE);
+}
+
 /** True if `key` has no translation in `lng` (so i18next would fall back to English). */
 export function isMissingTranslation(key: string, lng: Language): boolean {
   if (lng === SOURCE_LANGUAGE) return false;
