@@ -1,0 +1,13 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "items": [
+    { "id": "sit", "title": { "en": "Sit or lie comfortably", "kn": "ಆರಾಮವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ ಅಥವಾ ಮಲಗಿ", "hi": "आराम से बैठें या लेटें" }, "body": { "en": "Find a comfortable position where you can relax.", "kn": "ಆರಾಮವಾಗಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯುವ ಸ್ಥಿತಿಯನ್ನು ಆರಿಸಿ.", "hi": "ऐसी आरामदायक स्थिति चुनें जिसमें आप सहज रहें।" }, "icon": "armchair" },
+    { "id": "breathe", "title": { "en": "Breathe normally", "kn": "ಸಾಮಾನ್ಯವಾಗಿ ಉಸಿರಾಡಿ", "hi": "सामान्य रूप से साँस लें" }, "body": { "en": "Keep breathing. Do not hold your breath.", "kn": "ಉಸಿರಾಡುತ್ತಿರಿ. ಉಸಿರು ಹಿಡಿಯಬೇಡಿ.", "hi": "साँस लेते रहें। साँस न रोकें।" }, "icon": "wind" },
+    { "id": "lift", "title": { "en": "Gently lift up and in", "kn": "ನಿಧಾನವಾಗಿ ಮೇಲಕ್ಕೆ ಮತ್ತು ಒಳಕ್ಕೆ ಎತ್ತಿ", "hi": "धीरे से ऊपर और अंदर उठाएँ" }, "body": { "en": "Gently squeeze and lift up and in, as if holding in wind and urine.", "kn": "ಗಾಳಿ ಮತ್ತು ಮೂತ್ರ ತಡೆಹಿಡಿಯುವಂತೆ ನಿಧಾನವಾಗಿ ಹಿಂಡಿ ಮೇಲಕ್ಕೆ ಮತ್ತು ಒಳಕ್ಕೆ ಎತ್ತಿ.", "hi": "गैस और पेशाब रोकने की तरह धीरे से कसें और ऊपर-अंदर उठाएँ।" }, "icon": "arrow-up" },
+    { "id": "relax", "title": { "en": "Hold briefly, then relax", "kn": "ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಿಡಿದು ನಂತರ ಸಡಿಲಿಸಿ", "hi": "थोड़ी देर रोकें, फिर ढीला छोड़ें" }, "body": { "en": "Hold briefly, then fully relax. Use the hold time advised by the health worker.", "kn": "ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಿಡಿದು ನಂತರ ಸಂಪೂರ್ಣ ಸಡಿಲಿಸಿ. ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ ಹೇಳಿದಷ್ಟು ಹೊತ್ತು ಹಿಡಿಯಿರಿ.", "hi": "थोड़ी देर रोकें, फिर पूरी तरह ढीला छोड़ें। स्वास्थ्यकर्मी का बताया समय रखें।" }, "icon": "heart-handshake" },
+    { "id": "avoid", "title": { "en": "Do not push down", "kn": "ಕೆಳಕ್ಕೆ ತಳ್ಳಬೇಡಿ", "hi": "नीचे की ओर ज़ोर न लगाएँ" }, "body": { "en": "Do not push down, squeeze your buttocks or thighs, or hold your breath.", "kn": "ಕೆಳಕ್ಕೆ ತಳ್ಳಬೇಡಿ; ಪೃಷ್ಠ ಅಥವಾ ತೊಡೆಗಳನ್ನು ಹಿಂಡಬೇಡಿ; ಉಸಿರು ಹಿಡಿಯಬೇಡಿ.", "hi": "नीचे ज़ोर न लगाएँ, नितंब या जाँघें न कसें, साँस न रोकें।" }, "icon": "circle-alert" },
+    { "id": "repeat", "title": { "en": "Repeat the exercise", "kn": "ವ್ಯಾಯಾಮವನ್ನು ಪುನರಾವರ್ತಿಸಿ", "hi": "अभ्यास दोहराएँ" }, "body": { "en": "Repeat 8 times, 3 times a day. Dose subject to clinical sign-off.", "kn": "ದಿನಕ್ಕೆ 3 ಬಾರಿ, 8 ಬಾರಿ ಪುನರಾವರ್ತಿಸಿ. ವೈದ್ಯಕೀಯ ಅನುಮೋದನೆಗೆ ಒಳಪಟ್ಟಿದೆ.", "hi": "दिन में 3 बार, 8 बार दोहराएँ। चिकित्सकीय अनुमोदन बाकी है।" }, "icon": "repeat" }
+  ],
+  "redFlag": { "en": "If you notice a bulge or lump, pelvic pain or blood in urine — stop and see the PHC doctor.", "kn": "ಉಬ್ಬು ಅಥವಾ ಗಡ್ಡೆ, ಶ್ರೋಣಿ ನೋವು ಅಥವಾ ಮೂತ್ರದಲ್ಲಿ ರಕ್ತ ಕಂಡರೆ — ನಿಲ್ಲಿಸಿ PHC ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "hi": "उभार या गाँठ, श्रोणि में दर्द या पेशाब में खून हो — रुकें और PHC डॉक्टर से मिलें।" }
+}

@@ -1,0 +1,15 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "items": {
+    "warningSign": "refer",
+    "q1Yes": "proceed",
+    "q1NoQ2Yes": "assess",
+    "q1NoQ2No": "assess",
+    "assessment": {
+      "en": "No exercise programme is started from this screen. Share general information and ask again at a later visit.",
+      "kn": "ಈ ಪರದೆಯಿಂದ ವ್ಯಾಯಾಮ ಕಾರ್ಯಕ್ರಮ ಆರಂಭಿಸಲಾಗುವುದಿಲ್ಲ. ಸಾಮಾನ್ಯ ಮಾಹಿತಿ ನೀಡಿ ನಂತರದ ಭೇಟಿಯಲ್ಲಿ ಮತ್ತೆ ಕೇಳಿ.",
+      "hi": "इस स्क्रीन से व्यायाम कार्यक्रम शुरू नहीं होगा। सामान्य जानकारी दें और अगली मुलाकात में फिर पूछें।"
+    }
+  }
+}

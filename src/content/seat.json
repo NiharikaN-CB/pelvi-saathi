@@ -1,0 +1,13 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "description": { "en": "An external training aid that provides a pressure cue intended to help identify bearing down/straining. It is not a diagnostic device.", "kn": "ಕೆಳಕ್ಕೆ ಒತ್ತುವುದು ಅಥವಾ ಬಲ ಹಾಕುವುದನ್ನು ಗುರುತಿಸಲು ಒತ್ತಡದ ಸೂಚನೆ ನೀಡುವ ಬಾಹ್ಯ ತರಬೇತಿ ಸಾಧನ. ಇದು ರೋಗನಿರ್ಣಯ ಸಾಧನವಲ್ಲ.", "hi": "ज़ोर लगाने या नीचे धकेलने का संकेत पहचानने के लिए दबाव का संकेत देने वाला बाहरी प्रशिक्षण सहायक। यह निदान का उपकरण नहीं है।" },
+  "trainingOnly": { "en": "Training aid only. Not validated against physiotherapist assessment.", "kn": "ತರಬೇತಿಗಾಗಿ ಮಾತ್ರ. ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಮೌಲ್ಯಮಾಪನದೊಂದಿಗೆ ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.", "hi": "केवल प्रशिक्षण के लिए। फिजियोथेरेपिस्ट के मूल्यांकन से अभी सत्यापित नहीं है।" },
+  "simulation": { "en": "Simulation for training. Prototype cue — clinician review required before field use.", "kn": "ತರಬೇತಿ ಅನುಕರಣೆ. ಮಾದರಿ ಸೂಚನೆ — ಬಳಕೆಗೆ ಮೊದಲು ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ ಅಗತ್ಯ.", "hi": "प्रशिक्षण अनुकरण। नमूना संकेत — उपयोग से पहले चिकित्सकीय समीक्षा ज़रूरी है।" },
+  "sections": [
+    { "id": "setup", "title": { "en": "Setup", "kn": "ಸಿದ್ಧತೆ", "hi": "तैयारी" }, "text": { "en": "Check what is in the kit. External use only. Starting pressure: to be confirmed by clinical partner.", "kn": "ಕಿಟ್‌ನಲ್ಲಿರುವುದನ್ನು ಪರಿಶೀಲಿಸಿ. ಬಾಹ್ಯ ಬಳಕೆಗೆ ಮಾತ್ರ. ಆರಂಭದ ಒತ್ತಡ: ವೈದ್ಯಕೀಯ ಪಾಲುದಾರರ ದೃಢೀಕರಣ ಬಾಕಿ.", "hi": "किट की सामग्री जाँचें। केवल बाहरी उपयोग। शुरुआती दबाव: चिकित्सकीय भागीदार की पुष्टि बाकी।" } },
+    { "id": "position", "title": { "en": "Positioning", "kn": "ಸ್ಥಾನ", "hi": "स्थिति" }, "text": { "en": "Draft positioning instructions — pending clinical review.", "kn": "ಸ್ಥಾನದ ಕರಡು ಸೂಚನೆಗಳು — ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ ಬಾಕಿ.", "hi": "स्थिति के निर्देशों का मसौदा — चिकित्सकीय समीक्षा बाकी।" } },
+    { "id": "clean", "title": { "en": "Hygiene and cleaning", "kn": "ಸ್ವಚ್ಛತೆ", "hi": "सफाई" }, "text": { "en": "Use the external washable cover. Clean between users following the approved procedure.", "kn": "ತೊಳೆಯಬಹುದಾದ ಹೊರ ಹೊದಿಕೆಯನ್ನು ಬಳಸಿ. ಅನುಮೋದಿತ ಕ್ರಮದಂತೆ ಬಳಕೆದಾರರ ನಡುವೆ ಸ್ವಚ್ಛಗೊಳಿಸಿ.", "hi": "धोने योग्य बाहरी कवर लगाएँ। स्वीकृत तरीके से हर उपयोग के बाद साफ करें।" } },
+    { "id": "inspect", "title": { "en": "Inspection", "kn": "ಪರಿಶೀಲನೆ", "hi": "जाँच" }, "text": { "en": "Check the cushion, tubing and dial for damage before use. Do not use a damaged seat; use the card fallback.", "kn": "ಬಳಕೆಗೆ ಮೊದಲು ಕುಶನ್, ಕೊಳವೆ ಮತ್ತು ಡಯಲ್ ಹಾನಿಯಾಗಿದೆಯೇ ನೋಡಿ. ಹಾನಿಯಾದರೆ ಬಳಸದಿರಿ; ಕಾರ್ಡ್ ಆಯ್ಕೆಯನ್ನು ಬಳಸಿ.", "hi": "उपयोग से पहले कुशन, ट्यूब और डायल में नुकसान देखें। खराब सीट का उपयोग न करें; कार्ड का विकल्प चुनें।" } }
+  ]
+}

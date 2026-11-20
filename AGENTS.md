@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## PelviSathi application architecture
+- Keep all participant records inside device-local IndexedDB, place provisional clinical decisions and copy in versioned content files, and test pure routing and escalation logic; this pilot intentionally has no account, cloud-record, analytics, or patient-data network layer.

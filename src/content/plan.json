@@ -1,0 +1,9 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "dose": 8,
+  "sessionsPerDay": 3,
+  "durationWeeks": 12,
+  "completionThreshold": 0.8,
+  "reviewNote": { "en": "Dose and completion threshold subject to clinical sign-off and pilot-owner review.", "kn": "ವೈದ್ಯಕೀಯ ಅನುಮೋದನೆ ಮತ್ತು ಪೈಲಟ್ ತಂಡದ ಪರಿಶೀಲನೆಗೆ ಒಳಪಟ್ಟಿವೆ.", "hi": "खुराक और पूर्णता सीमा चिकित्सकीय और पायलट समीक्षा के अधीन हैं।" }
+}

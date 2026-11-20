@@ -1,0 +1,11 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "items": [
+    { "id": "screened", "label": { "en": "Women screened", "kn": "ಪರಿಶೀಲಿಸಲಾದ ಮಹಿಳೆಯರು", "hi": "जाँची गई महिलाएँ" }, "definition": { "en": "Count of consented initial visits with all 3 answered questions and a completed warning-sign step. Repeat visit counting is pending.", "kn": "ಎಲ್ಲ 3 ಉತ್ತರಗಳು ಮತ್ತು ಎಚ್ಚರಿಕೆ ಹಂತ ಪೂರ್ಣಗೊಂಡ ಒಪ್ಪಿಗೆಯ ಮೊದಲ ಭೇಟಿಗಳ ಎಣಿಕೆ. ಮರುಭೇಟಿ ನಿರ್ಧಾರ ಬಾಕಿ.", "hi": "तीनों जवाब और चेतावनी जाँच पूरी करने वाली शुरुआती सहमति-युक्त मुलाकातें। दोबारा मुलाकात का निर्णय बाकी।" } },
+    { "id": "referred", "label": { "en": "Referred", "kn": "ಕಳುಹಿಸಿದವರು", "hi": "रेफ़र किए गए" }, "definition": { "en": "Distinct participants referred from a first visit or follow-up. Referral is not a confirmed diagnosis.", "kn": "ಮೊದಲ ಭೇಟಿ ಅಥವಾ ಅನುಸರಣೆಯಲ್ಲಿ ಕಳುಹಿಸಿದ ವಿಭಿನ್ನ ಭಾಗವಹಿಸುವವರು. ಕಳುಹಿಸುವುದು ರೋಗನಿರ್ಣಯವಲ್ಲ.", "hi": "पहली या अगली मुलाकात में भेजे गए अलग-अलग प्रतिभागी। रेफ़रल बीमारी की पुष्टि नहीं है।" } },
+    { "id": "started", "label": { "en": "Started exercises", "kn": "ವ್ಯಾಯಾಮ ಆರಂಭಿಸಿದವರು", "hi": "अभ्यास शुरू किया" }, "definition": { "en": "Initial visits with proceed outcome and completed exercise education.", "kn": "ಮುಂದುವರಿಸಿ ಫಲಿತಾಂಶ ಮತ್ತು ಪೂರ್ಣ ಶಿಕ್ಷಣ ಹೊಂದಿರುವ ಮೊದಲ ಭೇಟಿಗಳು.", "hi": "व्यायाम शिक्षा पूरी करके अभ्यास जारी रखने वाली शुरुआती मुलाकातें।" } },
+    { "id": "completed", "label": { "en": "Completed 12 weeks", "kn": "12 ವಾರ ಪೂರ್ಣಗೊಳಿಸಿದವರು", "hi": "12 सप्ताह पूरे" }, "definition": { "en": "Plans reaching day 84 and meeting the provisional 80% tracker threshold. The pilot owner must confirm this rule.", "kn": "84ನೇ ದಿನ ತಲುಪಿ 80% ತಾತ್ಕಾಲಿಕ ಟ್ರ್ಯಾಕರ್ ಮಿತಿಯನ್ನು ಪೂರೈಸಿದವರು. ಪೈಲಟ್ ತಂಡದ ದೃಢೀಕರಣ ಬಾಕಿ.", "hi": "दिन 84 तक पहुँचकर अस्थायी 80% ट्रैकर सीमा पूरी करने वाले। पायलट दल की पुष्टि बाकी।" } },
+    { "id": "adherence", "label": { "en": "Tracker adherence", "kn": "ಟ್ರ್ಯಾಕರ್ ಪಾಲನೆ", "hi": "ट्रैकर पालन" }, "definition": { "en": "Ticked sessions divided by 3 times elapsed plan days, up to 84 days. Self-reported.", "kn": "84 ದಿನಗಳವರೆಗೆ ಪ್ರತಿ ಕಳೆದ ದಿನಕ್ಕೆ 3ರಂತೆ ಟಿಕ್ ಮಾಡಿದ ಅವಧಿಗಳ ಅನುಪಾತ. ಸ್ವಯಂ ವರದಿ.", "hi": "84 दिनों तक बीते हर दिन के 3 अभ्यासों में टिक किए अभ्यास। स्वयं बताया गया।" } }
+  ]
+}

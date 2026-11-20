@@ -1,0 +1,13 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "instruction": { "en": "Ask gently. Tick any that apply. If any are ticked, do not start exercises — refer to the PHC doctor.", "kn": "ಮೃದುವಾಗಿ ಕೇಳಿ. ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನು ಗುರುತಿಸಿ. ಯಾವುದಾದರೂ ಗುರುತಿಸಿದರೆ ವ್ಯಾಯಾಮ ಆರಂಭಿಸಬೇಡಿ — PHC ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಿ.", "hi": "धीरे से पूछें। जो लागू हों उन्हें चुनें। कोई भी संकेत हो तो व्यायाम शुरू न करें — PHC डॉक्टर को भेजें।" },
+  "none": { "en": "None of these signs are present", "kn": "ಈ ಲಕ್ಷಣಗಳಲ್ಲಿ ಯಾವುದೂ ಇಲ್ಲ", "hi": "इनमें से कोई संकेत नहीं है" },
+  "items": [
+    { "id": "bulge", "urgency": null, "en": "A bulge or lump felt in, or coming out of, the vagina", "kn": "ಯೋನಿಯಲ್ಲಿ ಉಬ್ಬು ಅಥವಾ ಗಡ್ಡೆ ಅನ್ನಿಸುವುದು ಅಥವಾ ಹೊರಬರುವುದು", "hi": "योनि में उभार या गाँठ महसूस होना या बाहर आना" },
+    { "id": "pain", "urgency": null, "en": "Pain in the pelvic area", "kn": "ಶ್ರೋಣಿಯ ಭಾಗದಲ್ಲಿ ನೋವು", "hi": "श्रोणि के हिस्से में दर्द" },
+    { "id": "blood", "urgency": null, "en": "Blood in the urine", "kn": "ಮೂತ್ರದಲ್ಲಿ ರಕ್ತ", "hi": "पेशाब में खून" }
+  ],
+  "referral": { "en": "A warning sign is present. Do not start the exercise programme; refer to the PHC doctor or locally approved care pathway.", "kn": "ಎಚ್ಚರಿಕೆಯ ಲಕ್ಷಣವಿದೆ. ವ್ಯಾಯಾಮ ಕಾರ್ಯಕ್ರಮವನ್ನು ಆರಂಭಿಸಬೇಡಿ; PHC ವೈದ್ಯರು ಅಥವಾ ಸ್ಥಳೀಯವಾಗಿ ಅನುಮೋದಿತ ಆರೈಕೆ ಮಾರ್ಗಕ್ಕೆ ಕಳುಹಿಸಿ.", "hi": "चेतावनी का संकेत मौजूद है। व्यायाम कार्यक्रम शुरू न करें; PHC डॉक्टर या स्थानीय स्वीकृत देखभाल सेवा को भेजें।" },
+  "redFlag": { "en": "If you notice a bulge or lump, pelvic pain or blood in urine — stop and see the PHC doctor.", "kn": "ಯೋನಿಯಲ್ಲಿ ಉಬ್ಬು ಅಥವಾ ಗಡ್ಡೆ, ಶ್ರೋಣಿ ನೋವು ಅಥವಾ ಮೂತ್ರದಲ್ಲಿ ರಕ್ತ ಕಂಡರೆ — ನಿಲ್ಲಿಸಿ PHC ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.", "hi": "उभार या गाँठ, श्रोणि में दर्द या पेशाब में खून हो — रुकें और PHC डॉक्टर से मिलें।" }
+}

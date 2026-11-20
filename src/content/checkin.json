@@ -1,0 +1,11 @@
+{
+  "contentVersion": "0.1.0",
+  "reviewStatus": "draft",
+  "noChangeReferralWeek": null,
+  "items": {
+    "worse": "refer",
+    "warningSign": "refer",
+    "sameWithNoWeek": "offer-worker-confirmed-review",
+    "default": "continue"
+  }
+}
