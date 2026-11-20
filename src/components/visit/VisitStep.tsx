@@ -4,6 +4,7 @@ import { ROUTING_TABLE } from "@/content/routingTable";
 import { getLatestDraft, updateDraft, type DraftRecord, type VisitStep as StepName } from "@/db";
 import { useActiveDraft } from "@/hooks/useActiveDraft";
 import { visitRedirect, type GuardedStep } from "@/logic/visitGuard";
+import { isFinishingVisit } from "./finishVisit";
 
 /**
  * Route `beforeLoad` guard: blocks direct navigation (typed URL, bookmark,
@@ -38,6 +39,9 @@ export function VisitStep({
   }, [draft, target, step]);
 
   if (active.status === "loading") return null;
+  // While "Finish visit" is saving (which deletes the draft), stay put: the
+  // page itself navigates to /visit/done.
+  if (target && isFinishingVisit()) return null;
   if (target) return <Navigate to={target} replace />;
   return <>{children(draft!)}</>;
 }

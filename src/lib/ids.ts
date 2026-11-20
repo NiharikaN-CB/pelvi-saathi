@@ -1,7 +1,7 @@
 /**
  * RFC 4122 v4 UUID. Uses crypto.randomUUID where available; falls back to
  * crypto.getRandomValues, because randomUUID is missing on plain-http LAN
- * origins (e.g. testing on a phone at http://192.168.x.x).
+ * origins (e.g. testing on a phone at a 192.168.x.x address).
  */
 export function uuid(): string {
   const c = globalThis.crypto;

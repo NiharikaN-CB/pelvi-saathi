@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ArrowDown, ArrowUp, FlaskConical } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import { CardIllustration } from "@/components/art/CardIllustration";
 import { DraftChip } from "@/components/layout/Banners";
 import {
@@ -112,7 +112,6 @@ export function SeatDemo({
               aria-pressed={cue === "lift"}
               onClick={() => setCue("lift")}
             >
-              <ArrowUp aria-hidden="true" />
               {t(seat.states.lift.buttonKey)}
             </Button>
             <Button
@@ -124,7 +123,6 @@ export function SeatDemo({
                 setPulse((p) => p + 1);
               }}
             >
-              <ArrowDown aria-hidden="true" />
               {t(seat.states.bearDown.buttonKey)}
             </Button>
           </div>

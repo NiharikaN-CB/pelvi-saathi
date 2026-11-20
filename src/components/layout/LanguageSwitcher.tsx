@@ -25,8 +25,8 @@ export function LanguageSwitcher({
       role="group"
       aria-label={t("lang.switcherLabel")}
       className={cn(
-        "inline-flex rounded-full border-2 border-teal bg-card p-1",
-        large && "flex-wrap gap-1",
+        "max-w-full rounded-[1.75rem] border-2 border-teal bg-card p-1",
+        large ? "grid w-full grid-cols-3 gap-1 sm:inline-flex sm:w-auto" : "inline-flex flex-wrap",
         className,
       )}
     >
@@ -41,7 +41,7 @@ export function LanguageSwitcher({
             onClick={() => void setLanguage(code)}
             className={cn(
               "press inline-flex min-h-12 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-small",
-              large && "min-w-28 px-5 text-lead",
+              large && "px-2 text-body sm:min-w-28 sm:px-5 sm:text-lead",
               active ? "bg-forest font-bold text-white" : "text-ink hover:bg-blush/50",
             )}
             style={{

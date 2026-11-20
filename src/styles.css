@@ -180,6 +180,8 @@ html[lang="hi"] {
     font-size: 17px;
     font-family: var(--font-body);
     line-height: var(--body-leading);
+    /* Long words break instead of forcing horizontal scroll at 200% text (SPEC §10). */
+    overflow-wrap: anywhere;
     -webkit-text-size-adjust: 100%;
   }
   @media (min-width: 1024px) {

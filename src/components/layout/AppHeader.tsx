@@ -98,7 +98,7 @@ export function AppHeader() {
   return (
     <header className="no-print border-b border-hairline bg-cream md:sticky md:top-0 md:z-30">
       <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2">
-        <div className="flex items-center gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-1">
           <Wordmark />
           <OfflineStatus />
         </div>

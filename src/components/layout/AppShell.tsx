@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { useT } from "@/i18n";
@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { AppHeader } from "./AppHeader";
 import { MobileNav } from "./MobileNav";
 import { TranslationDraftBanner } from "./Banners";
+import { registerServiceWorker } from "@/lib/serviceWorker";
 
 /** True while the worker is inside a visit flow (/visit/*). */
 export function useInVisit(): boolean {
@@ -19,6 +20,7 @@ export function useInVisit(): boolean {
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useT();
   const inVisit = useInVisit();
+  useEffect(() => registerServiceWorker(), []);
   return (
     <div className="flex min-h-dvh flex-col bg-cream">
       <a

@@ -1,5 +1,7 @@
 import { createFileRoute, Link, Navigate, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
+import { clearFinishingVisit } from "@/components/visit/finishVisit";
 import { CalendarClock, CheckCircle2, Home, Plus, Smartphone } from "lucide-react";
 import { Page, PageHeader } from "@/components/layout/Page";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,7 @@ export const Route = createFileRoute("/visit/done")({
  * the URL); without it — e.g. a bookmarked URL — the page returns Home.
  */
 function DonePage() {
+  useEffect(() => clearFinishingVisit(), []);
   const visitId = useRouterState({ select: (s) => s.location.state.visitId });
   if (!visitId) return <Navigate to="/" replace />;
   return <DoneSummary visitId={visitId} />;

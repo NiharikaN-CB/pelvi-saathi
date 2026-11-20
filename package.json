@@ -14,7 +14,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "i18n:meta": "bun scripts/i18n-meta.ts",
-    "i18n:check": "bun scripts/i18n-check.ts"
+    "i18n:check": "bun scripts/i18n-check.ts",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1",
@@ -82,6 +84,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "axe-core": "^4.14.1",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.6",

@@ -13,6 +13,27 @@ import "@/i18n";
 import { AppShell, Splash } from "@/components/layout/AppShell";
 import { ErrorPage, NotFoundPage } from "@/components/layout/StatusPages";
 
+/**
+ * Content-Security-Policy (SPEC §10): everything from this origin only, and
+ * connect-src limited to 'self' so no record can be sent elsewhere.
+ * 'unsafe-inline' is needed for the router's inline hydration scripts and
+ * for style attributes. Production builds only (the dev server uses
+ * websockets for hot reload).
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -26,10 +47,13 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#8CCE68" },
       { name: "robots", content: "noindex" },
+      ...(import.meta.env.PROD ? [{ httpEquiv: "Content-Security-Policy", content: CSP }] : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,

@@ -29,19 +29,19 @@ export function MobileNav() {
         {PRIMARY_NAV.map((item) => {
           const active = isActivePath(pathname, item.to);
           return (
-            <li key={item.to}>
+            <li key={item.to} className="min-w-0">
               <Link
                 to={item.to}
                 aria-current={active ? "page" : undefined}
                 className={cn(itemClass, active && "bg-leaf text-leaf-ink")}
               >
                 <item.icon className="size-6" aria-hidden="true" strokeWidth={1.75} />
-                <span className="leading-tight">{t(item.labelKey)}</span>
+                <span className="max-w-full text-center leading-tight">{t(item.labelKey)}</span>
               </Link>
             </li>
           );
         })}
-        <li>
+        <li className="min-w-0">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -50,7 +50,7 @@ export function MobileNav() {
             className={cn(itemClass, "cursor-pointer", moreActive && "bg-leaf text-leaf-ink")}
           >
             <Menu className="size-6" aria-hidden="true" strokeWidth={1.75} />
-            <span className="leading-tight">{t("nav.more")}</span>
+            <span className="max-w-full text-center leading-tight">{t("nav.more")}</span>
           </button>
         </li>
       </ul>
@@ -67,7 +67,7 @@ export function MobileNav() {
             {MORE_SHEET_NAV.map((item) => {
               const active = isActivePath(pathname, item.to);
               return (
-                <li key={item.to}>
+                <li key={item.to} className="min-w-0">
                   <Link
                     to={item.to}
                     onClick={() => setOpen(false)}
