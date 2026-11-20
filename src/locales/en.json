@@ -639,5 +639,50 @@
       "next": "Next: check in at the next visit",
       "startAnother": "Start another visit"
     }
+  },
+  "seatDemo": {
+    "eyebrow": "Sathi Seat",
+    "standaloneLead": "Practise showing the seat and its cue before a visit.",
+    "simulationTitle": "Simulation",
+    "idle": "Choose a cue to show.",
+    "sectionsTitle": "Using the seat",
+    "unavailableHelp": "Switch this on if the seat is missing or damaged. The visit continues without it.",
+    "continue": "Continue to picture cards",
+    "openCards": "Open picture cards"
+  },
+  "cards": {
+    "eyebrow": "Picture cards",
+    "libraryLead": "Show each step and read it together. Every card can be printed.",
+    "carouselLabel": "Exercise steps",
+    "cardOf": "Card {{current}} of {{total}}",
+    "previous": "Previous card",
+    "next": "Next card",
+    "goTo": "Go to card {{n}}",
+    "print": "Print cards",
+    "printPreview": "Print preview",
+    "printHint": "Each card prints on its own page, in the selected language, with the same wording as the app.",
+    "backToCards": "Back to the cards",
+    "continue": "Continue to plan",
+    "printDraft": "Draft — pending clinical review · PelviSathi v{{version}}"
+  },
+  "plan": {
+    "eyebrow": "12-week plan",
+    "codeLabel": "Participant code",
+    "codeInstruction": "Write this code on her paper tracker. Do not write her name in the app.",
+    "generating": "Creating a code…",
+    "startDate": "Plan start date",
+    "startDateHelp": "Today, or an earlier date if she has already started.",
+    "startDateInvalid": "Choose today or an earlier date.",
+    "printTracker": "Print paper tracker",
+    "tracker": {
+      "title": "12-week tracker",
+      "codeLine": "Code: {{code}}",
+      "startLine": "Start date: {{date}}",
+      "weekHeader": "Week",
+      "dayHeader": "Day {{n}}",
+      "week": "Week {{n}}",
+      "legend": "Tick one box for each practice: morning, afternoon and evening.",
+      "encourage": "Missed a day? That's okay. Pick up again the next day."
+    }
   }
 }

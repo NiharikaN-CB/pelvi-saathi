@@ -146,6 +146,20 @@ html[lang="hi"] {
   --animate-tick-pop: tick-pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
+/* Tiny natural wobble of the seat-demo needle during a correct lift (non-essential motion). */
+@keyframes needle-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(1.6deg);
+  }
+  70% {
+    transform: rotate(-1.4deg);
+  }
+}
+
 @keyframes tick-pop {
   0% {
     transform: scale(0.8);
@@ -260,9 +274,27 @@ html[lang="hi"] .eyebrow {
 .print-only {
   display: none;
 }
+/* Named pages: picture cards on A5 portrait, the paper tracker on A4 landscape. */
+@page card {
+  size: A5 portrait;
+  margin: 10mm;
+}
+@page tracker {
+  size: A4 landscape;
+  margin: 10mm;
+}
 @media print {
   @page {
     margin: 12mm;
+  }
+  .print-card-page {
+    page: card;
+  }
+  .print-tracker {
+    page: tracker;
+  }
+  main {
+    padding: 0 !important;
   }
   html,
   body {

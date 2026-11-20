@@ -31,7 +31,7 @@ function VisitLayout() {
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
-      <div className="mx-auto w-full max-w-[720px] px-4 pt-4">
+      <div className="no-print mx-auto w-full max-w-[720px] px-4 pt-4">
         <ContentDraftBanner />
       </div>
       <Outlet />

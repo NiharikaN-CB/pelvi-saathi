@@ -19,6 +19,58 @@
     "reviewed": false,
     "safetyCritical": false
   },
+  "cards.backToCards": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.cardOf": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.carouselLabel": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.continue": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.goTo": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.libraryLead": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.next": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.previous": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.print": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.printDraft": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.printHint": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "cards.printPreview": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
   "common.back": {
     "reviewed": false,
     "safetyCritical": false
@@ -1416,6 +1468,102 @@
     "safetyCritical": false
   },
   "pages.visitWarningSigns": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.codeInstruction": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.codeLabel": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.generating": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.printTracker": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.startDate": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.startDateHelp": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.startDateInvalid": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.codeLine": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.dayHeader": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.encourage": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.legend": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.startLine": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.week": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "plan.tracker.weekHeader": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.continue": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.idle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.openCards": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.sectionsTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.simulationTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.standaloneLead": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "seatDemo.unavailableHelp": {
     "reviewed": false,
     "safetyCritical": false
   },

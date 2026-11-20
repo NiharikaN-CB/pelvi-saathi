@@ -169,6 +169,44 @@ export async function issueParticipantCode(): Promise<string> {
   return generateUniqueCode(CODE_FORMAT, isCodeTaken);
 }
 
+/**
+ * Gives the visit draft its participant code exactly once (SPEC §6.9). Runs in
+ * one transaction so a refresh, a re-render or a double effect never issues a
+ * second code. The code is checked against saved participants and other
+ * drafts. Also sets the plan start date to `today` if none is set.
+ */
+export async function ensureDraftPlan(
+  draftId: string,
+  today: string,
+): Promise<DraftRecord | undefined> {
+  const d = db();
+  return d.transaction("rw", d.drafts, d.participants, async () => {
+    const draft = await d.drafts.get(draftId);
+    if (!draft) return undefined;
+    if (draft.data.participantCode && draft.data.planStartDate) return draft;
+    const draftCodes = new Set(
+      (await d.drafts.toArray()).map((x) => x.data.participantCode).filter(Boolean),
+    );
+    const code =
+      draft.data.participantCode ??
+      (await generateUniqueCode(
+        CODE_FORMAT,
+        async (c) => draftCodes.has(c) || (await d.participants.get(c)) !== undefined,
+      ));
+    const next: DraftRecord = {
+      ...draft,
+      data: {
+        ...draft.data,
+        participantCode: code,
+        planStartDate: draft.data.planStartDate ?? today,
+      },
+      updatedAt: Date.now(),
+    };
+    await d.drafts.put(next);
+    return next;
+  });
+}
+
 export type SaveVisitInput = {
   visit: Unstamped<VisitRecord>;
   /** Created in the same transaction when a plan is issued (outcome "proceed"). */
