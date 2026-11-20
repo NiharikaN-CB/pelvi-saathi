@@ -1,24 +1,42 @@
-# Pixel Perfect Match
+# PelviSathi
 
-Implement exactly the screenshot and nothing else
+ASHA-facing, offline-first, multilingual (English, ಕನ್ನಡ, हिन्दी) PWA for pelvic-floor
+exercise support. The full specification is in [SPEC.md](SPEC.md).
 
-This project was built with [Lovable](https://lovable.dev).
+All participant records stay in IndexedDB on the device. There is no backend, account,
+analytics or network layer for records.
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/51c1da91-9f4c-4b25-9705-115216da9ac2).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+This project is connected to [Lovable](https://lovable.dev/projects/51c1da91-9f4c-4b25-9705-115216da9ac2).
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires [Bun](https://bun.sh) (the lockfile is `bun.lock`).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev          # http://localhost:8080
+bun run test         # Vitest suite
+bun run lint
+bun run i18n:check   # translation report; exits 1 if a safety-critical key is missing
+bun run i18n:meta    # add new locale keys to src/locales/*.meta.json (reviewed: false)
+bun run build        # static build in dist/client
 ```
+
+## Where things live
+
+| Path | Contents |
+| --- | --- |
+| `src/content/*.json` | Versioned clinical content: structure, ids, rules and i18n keys (no text) |
+| `src/locales/{en,kn,hi}.json` | All text, UI and clinical (`content.*` namespace) |
+| `src/locales/{kn,hi}.meta.json` | Per-key `reviewed` / `safetyCritical` flags |
+| `src/logic/` | Pure decision and checking functions, unit-tested |
+| `src/routes/` | TanStack Router file routes (SPEC §5.1) |
+
+## Deploying
+
+The build runs TanStack Start in SPA mode: `dist/client` is a static site whose
+`index.html` serves every route. `vercel.json` and `netlify.toml` configure the
+output directory and the fallback rewrite. On other static hosts, publish
+`dist/client` and rewrite all paths to `/index.html`.
+
+`VITE_ENABLE_DEMO_MODE=false` at build time removes Demo mode.

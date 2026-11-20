@@ -1,0 +1,424 @@
+{
+  "app": {
+    "name": "PelviSathi",
+    "description": "A simple exercise aid that helps women practise pelvic-floor exercises with guidance during a home visit.",
+    "loading": "Loading PelviSathi…"
+  },
+  "lang": {
+    "en": "English",
+    "kn": "ಕನ್ನಡ",
+    "hi": "हिन्दी",
+    "switcherLabel": "Language",
+    "chooseTitle": "Choose a language",
+    "chooseHelp": "Choose the language the woman is most comfortable with."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "visit": "Visit",
+    "checkIn": "Check-in",
+    "plan": "Plan",
+    "more": "More",
+    "moreTitle": "More",
+    "learn": "Learn",
+    "supervisor": "Supervisor",
+    "seatDemo": "Seat demo",
+    "cards": "Picture cards",
+    "dashboard": "Dashboard",
+    "evidence": "Evidence",
+    "data": "Data & privacy",
+    "demo": "Demo mode",
+    "contentStatus": "Content status",
+    "skipToContent": "Skip to main content"
+  },
+  "offline": {
+    "ready": "Offline ready",
+    "notReady": "Not yet offline",
+    "readyTip": "This app is saved on the device and works without internet.",
+    "notReadyTip": "Keep the internet on until the app has finished saving for offline use."
+  },
+  "banner": {
+    "contentDraft": "Clinical content is a draft pending review — for demonstration and training only.",
+    "translationDraft": "Draft translation — not yet reviewed by a clinical translator."
+  },
+  "i18n": {
+    "pending": "Translation pending",
+    "enBadge": "EN"
+  },
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "notAnswered": "Not answered",
+    "selected": "Selected",
+    "home": "Home",
+    "print": "Print",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop reading",
+    "draftChip": "Draft — pending clinical review",
+    "provisional": "Provisional",
+    "comingLater": "This screen is being built in a later phase of the project.",
+    "moreInfo": "More information"
+  },
+  "home": {
+    "eyebrow": "Pelvic-floor exercise support",
+    "title": "Bringing pelvic health support closer to every woman.",
+    "startVisit": "Start a visit",
+    "actionsTitle": "Other things you can do",
+    "tiles": {
+      "seatDemo": {
+        "title": "Seat demo",
+        "desc": "Practise showing the seat and its cue."
+      },
+      "plan": {
+        "title": "12-week plan",
+        "desc": "Open a tracker and tick sessions."
+      },
+      "checkIn": {
+        "title": "Check-in",
+        "desc": "Follow up with a woman on her plan."
+      },
+      "demo": {
+        "title": "Demo mode (3 minutes)",
+        "desc": "A guided walkthrough with fictional data."
+      }
+    },
+    "linksLabel": "More pages",
+    "footer": "Data stays on this device. No names, phone numbers or photos are collected.",
+    "footerLink": "Data and privacy"
+  },
+  "pages": {
+    "visitStart": "Before you begin",
+    "visitQuestions": "Three questions",
+    "visitWarningSigns": "Warning signs",
+    "visitNextStep": "Next step",
+    "visitRefer": "Referral guidance",
+    "visitAssess": "Seek assessment",
+    "visitSeat": "Seat demonstration",
+    "visitCards": "Picture cards",
+    "visitPlan": "Issue the 12-week plan",
+    "visitDone": "Visit complete",
+    "seatDemo": "Seat demo and training",
+    "cards": "Picture cards",
+    "plan": "12-week plan and tracker",
+    "checkIn": "Check-in",
+    "dashboard": "Supervisor dashboard",
+    "evidence": "Evidence",
+    "data": "Data and privacy",
+    "demo": "Demo mode",
+    "aboutContent": "Content status"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist. Go back to Home to continue.",
+    "home": "Go to Home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "This screen could not be shown. Your saved data is still on this device.",
+    "retry": "Try again",
+    "home": "Go to Home"
+  },
+  "content": {
+    "screening": {
+      "q1": "Do you leak urine when you cough, sneeze, laugh or lift something heavy?",
+      "q2": "Do you leak urine when you feel a sudden, strong urge to pass urine and can't reach the toilet in time?",
+      "q3": "Do these symptoms bother you or limit your daily activities?",
+      "note": "These questions help decide the next step. They do not diagnose any condition."
+    },
+    "warningSigns": {
+      "instruction": "Ask gently. Tick any that apply. If any are ticked, do not start exercises — refer to the PHC doctor.",
+      "none": "None of these signs are present",
+      "bulge": {
+        "label": "A bulge or lump felt in, or coming out of, the vagina",
+        "reported": "a bulge or lump"
+      },
+      "pain": {
+        "label": "Pain in the pelvic area",
+        "reported": "pelvic pain"
+      },
+      "blood": {
+        "label": "Blood in the urine",
+        "reported": "blood in urine"
+      },
+      "referral": "A warning sign is present. Do not start the exercise programme; refer to the PHC doctor or locally approved care pathway.",
+      "whereToRefer": "Where to refer: PHC doctor or locally approved care pathway.",
+      "reported": "Reported: {{sign}}",
+      "redFlag": "If you notice a bulge or lump, pelvic pain or blood in urine — stop and see the PHC doctor."
+    },
+    "routing": {
+      "refer": {
+        "title": "Stop and refer",
+        "action": "View referral guidance"
+      },
+      "proceed": {
+        "title": "Proceed with exercise education",
+        "body": "No warning sign was reported. Continue with the seat demonstration, the picture cards and the 12-week plan.",
+        "action": "Continue to demonstration"
+      },
+      "assess": {
+        "title": "Seek assessment",
+        "body": "The exercise programme is not started at this visit. View the guidance for what to do next.",
+        "action": "View guidance"
+      },
+      "guidance": {
+        "urge": "No exercise programme is started from this screen. Not every type of leakage suits the same exercise programme. Suggest she speaks to the PHC doctor or locally approved care pathway about the right support.",
+        "noLeakage": "No exercise programme is started from this screen. Share general information and ask again at a later visit."
+      }
+    },
+    "seat": {
+      "description": "An external training aid that provides a pressure cue intended to help identify bearing down/straining. It is not a diagnostic device.",
+      "trainingOnly": "Training aid only. Not validated against physiotherapist assessment.",
+      "simulation": "Simulation for training. Prototype cue — clinician review required before field use.",
+      "dialLabel": "Simulated pressure dial",
+      "cushionLabel": "Seat cushion",
+      "lift": {
+        "button": "Show correct lift ↑",
+        "caption": "Correct lift — needle stays steady"
+      },
+      "bearDown": {
+        "button": "Show bearing down ↓",
+        "caption": "Bearing down / straining — needle moves, pressure rises"
+      },
+      "setup": {
+        "title": "Setup",
+        "intro": "What is in the kit:",
+        "kit": {
+          "cushion": "The Sathi Seat: a soft air cushion",
+          "tube": "A connecting tube",
+          "dial": "A pressure dial",
+          "cover": "A washable external cover",
+          "cards": "Picture cards",
+          "tracker": "A 12-week paper tracker"
+        },
+        "externalOnly": "External use only.",
+        "startingPressure": "Starting pressure: To be confirmed by clinical partner."
+      },
+      "positioning": {
+        "title": "Positioning",
+        "p1": "Place the cushion on a firm, flat seat.",
+        "p2": "She sits upright on the cushion with her feet flat on the floor.",
+        "p3": "Place the dial where both of you can see it."
+      },
+      "hygiene": {
+        "title": "Hygiene and cleaning",
+        "cover": "Use the external washable cover.",
+        "clean": "Clean between users following the approved procedure.",
+        "record": "Record that it was cleaned.",
+        "coverCleaned": "Cover cleaned before use"
+      },
+      "inspection": {
+        "title": "Inspection",
+        "check": "Check the cushion, tubing and dial for damage before use.",
+        "damaged": "If anything is damaged, do not use the seat. Use the fallback instead."
+      },
+      "fallback": {
+        "toggle": "Seat not available",
+        "title": "Without the seat",
+        "body": "Use the picture-card steps and this cue instead. The visit continues normally.",
+        "cue": "Lift up and in — don't push down"
+      }
+    },
+    "cards": {
+      "position": {
+        "title": "Sit or lie comfortably",
+        "body": "Find a position where you can relax.",
+        "alt": "A woman sitting upright and relaxed on a low stool."
+      },
+      "breathe": {
+        "title": "Breathe normally",
+        "body": "Keep breathing gently. Don't hold your breath.",
+        "alt": "A seated woman breathing calmly, with soft lines showing breath."
+      },
+      "lift": {
+        "title": "Squeeze and lift",
+        "body": "Gently squeeze and lift up and in, as if holding in wind and urine.",
+        "alt": "A seated woman with an upward arrow showing a gentle lift up and in."
+      },
+      "relax": {
+        "title": "Hold briefly, then relax",
+        "body": "Hold briefly, then fully relax. Hold for as long as advised by the health worker.",
+        "alt": "A seated woman relaxing, with a downward wave showing release."
+      },
+      "avoid": {
+        "title": "Don't push down",
+        "body": "Don't push down, squeeze your buttocks or thighs, or hold your breath.",
+        "alt": "A downward arrow crossed out, meaning do not push down."
+      },
+      "repeat": {
+        "title": "Repeat",
+        "body": "Repeat {{count}} times, {{perDay}} times a day.",
+        "alt": "Three small suns showing morning, afternoon and evening."
+      }
+    },
+    "plan": {
+      "summary": "{{count}} contractions, {{perDay}} times a day, for {{weeks}} weeks",
+      "signOff": "Dose subject to clinical sign-off",
+      "sameForEveryone": "Everyone gets the same plan. The dose is not changed for any individual.",
+      "completionProvisional": "Provisional completion threshold: {{percent}}% of sessions. To be defined by the pilot owner.",
+      "sessions": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "status": {
+        "active": "Active",
+        "completed": "Completed",
+        "referred": "Referred",
+        "stopped": "Stopped"
+      },
+      "missedBanner": "It's okay to miss a day. Pick up again today.",
+      "referredReadOnly": "Referred: exercises paused"
+    },
+    "checkin": {
+      "daysPractised": {
+        "label": "Days practised since last check-in"
+      },
+      "symptoms": {
+        "question": "Since starting, are her symptoms:",
+        "better": "Better",
+        "same": "About the same",
+        "worse": "Worse",
+        "unsure": "Not sure"
+      },
+      "notes": {
+        "question": "Anything to note? (optional)",
+        "discomfort": "Discomfort during practice",
+        "symptomsWorse": "Symptoms worse",
+        "seatProblem": "Problem with the seat",
+        "otherConcern": "Other concern"
+      },
+      "outcomes": {
+        "continue": {
+          "title": "Continue the plan",
+          "body": "Well done for keeping going. Continue the plan, and pick up where she left off on any missed days."
+        },
+        "refer": {
+          "title": "Stop and refer",
+          "worse": "Her symptoms are worse. Do not simply continue. Refer to the PHC doctor or locally approved care pathway."
+        },
+        "referReview": {
+          "title": "Refer for review",
+          "body": "Her symptoms are about the same. Refer for review by the PHC doctor or locally approved care pathway.",
+          "recommend": "Recommendation: refer for review. The timing for this rule has not been set by the protocol yet, so please confirm.",
+          "confirm": "Confirm: refer for review",
+          "decline": "Continue the plan instead"
+        }
+      }
+    },
+    "metrics": {
+      "screened": {
+        "label": "Women screened",
+        "definition": "Count of saved initial visits: consent given, all 3 questions answered and the warning-sign step completed.",
+        "caveat": "Repeat visits are counted only as initial visits; check-ins are not counted. Pending decision."
+      },
+      "referred": {
+        "label": "Referred to PHC",
+        "definition": "Count of initial visits with the outcome refer, plus participants whose check-in outcome was refer or refer for review.",
+        "caveat": "Referral is not a confirmed diagnosis."
+      },
+      "started": {
+        "label": "Started exercises",
+        "definition": "Count of initial visits with the outcome proceed where exercise education was completed.",
+        "caveat": "Participants with warning signs who were referred are never counted."
+      },
+      "completed": {
+        "label": "Completed 12 weeks",
+        "definition": "Count of participants whose plan has reached day 84 and whose tracker adherence is at least the provisional threshold of {{percent}}%.",
+        "caveat": "Minimum completion threshold to be defined by the pilot owner."
+      },
+      "adherence": {
+        "label": "Tracker adherence",
+        "definition": "Ticked sessions divided by expected sessions (3 for each day since the plan started, up to 84 days), across active and completed participants.",
+        "caveat": "Self-reported."
+      }
+    },
+    "evidence": {
+      "statement": "The exercise approach is supported by published guidance and research. PelviSathi's ability to improve technique or outcomes must be evaluated in a pilot.",
+      "problem": {
+        "eyebrow": "The problem",
+        "title": "Leakage is common, and few women seek care.",
+        "lucknow": {
+          "text": "{{value}} of 3,000 women (656) in a hospital-based survey in Lucknow reported urinary incontinence.",
+          "note": "A hospital-based sample, not a national prevalence estimate."
+        },
+        "chandigarh": {
+          "text": "Only {{value}} of 220 affected women in Chandigarh had consulted any health service."
+        }
+      },
+      "missingLink": {
+        "eyebrow": "The missing link",
+        "title": "Brief verbal instruction is often not enough.",
+        "bump": {
+          "text": "Only {{value}} performed a correct contraction after brief verbal instruction; 25% used a technique that could worsen leakage."
+        }
+      },
+      "guideline": {
+        "eyebrow": "Guideline dose",
+        "nice": "This dose follows the NICE guideline NG123 (2019).",
+        "cochrane": "A Cochrane review (Dumoulin et al., 2018) supports pelvic-floor muscle training for stress urinary incontinence."
+      },
+      "limitations": {
+        "eyebrow": "Limitations",
+        "title": "What we do not claim",
+        "seat": "The Sathi Seat is not validated against physiotherapist assessment. It is a training aid only.",
+        "screening": "Screening is not diagnosis.",
+        "simulation": "This app simulates the workflow.",
+        "outcomes": "Outcome improvement is not yet claimed. The pilot is designed to test it."
+      },
+      "positioning": {
+        "title": "What PelviSathi is, and is not",
+        "isTitle": "PelviSathi is",
+        "is": {
+          "trainingAid": "A training aid for pelvic-floor exercise",
+          "script": "A delivery script for ASHA visits",
+          "multilingual": "Multilingual, low-literacy support",
+          "referral": "A referral prompt for warning signs"
+        },
+        "isNotTitle": "PelviSathi is not",
+        "isNot": {
+          "diagnostic": "A diagnostic device",
+          "strength": "A measure of muscle strength",
+          "cure": "A treatment or cure for incontinence",
+          "validated": "Clinically validated (yet)"
+        }
+      },
+      "validation": {
+        "eyebrow": "Validation plan",
+        "title": "How PelviSathi will be tested",
+        "bench": {
+          "title": "Bench testing",
+          "body": "Check that the seat and dial give a consistent cue and are safe to use."
+        },
+        "review": {
+          "title": "Clinical and ethics review",
+          "body": "Clinicians approve the content, wording and protocol, and ethics approval is obtained before field use."
+        },
+        "comparison": {
+          "title": "Seat vs physiotherapist",
+          "body": "Compare the seat's cue with a physiotherapist's assessment of a correct contraction."
+        },
+        "pilot": {
+          "title": "Pilot outcomes",
+          "body": "Test in a pilot whether technique, practice and symptoms improve."
+        },
+        "hypothesis": "Core hypothesis: a simple visual cue, given by ASHA workers during visits that already happen, helps more women learn a correct pelvic-floor contraction than brief verbal instruction alone."
+      },
+      "references": {
+        "title": "References"
+      }
+    },
+    "demo": {
+      "caption": "Demo figures are fictional and shown for demonstration only. Real entries are displayed separately.",
+      "badge": "DEMO DATA",
+      "sectionTitle": "Demo data — fictional",
+      "ribbon": "DEMO MODE",
+      "participant": "Demo participant"
+    }
+  }
+}

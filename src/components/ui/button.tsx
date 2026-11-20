@@ -4,24 +4,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+/**
+ * PelviSathi buttons (SPEC §2.3, §2.4, §2.5): 14px radius, ≥48px tall,
+ * 150ms colour/scale feedback, teal focus ring from the global :focus-visible rule.
+ */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "press inline-flex items-center justify-center gap-2 rounded-button font-bold cursor-pointer text-center disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.75]",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: "bg-rose-button text-white shadow-soft hover:bg-rose-deep",
+        secondary: "bg-forest text-white shadow-soft hover:bg-leaf-ink",
+        outline: "border-2 border-teal bg-card text-teal hover:bg-blush/40",
+        ghost: "text-ink hover:bg-blush/50",
+        link: "text-rose-deep underline-offset-4 hover:underline",
+        destructive: "border-2 border-rust bg-card text-ink hover:bg-blush/40 [&_svg]:text-rust",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "min-h-12 px-5 py-2 text-body",
+        sm: "min-h-12 px-4 py-1.5 text-small",
+        lg: "min-h-14 px-6 py-3 text-lead",
+        icon: "size-12",
       },
     },
     defaultVariants: {

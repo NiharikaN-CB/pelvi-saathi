@@ -1,0 +1,9 @@
+# Static SPA deploy: every route is served by the prerendered shell.
+[build]
+  command = "bun run build"
+  publish = "dist/client"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

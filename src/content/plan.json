@@ -1,9 +1,29 @@
 {
   "contentVersion": "0.1.0",
   "reviewStatus": "draft",
-  "dose": 8,
-  "sessionsPerDay": 3,
-  "durationWeeks": 12,
-  "completionThreshold": 0.8,
-  "reviewNote": { "en": "Dose and completion threshold subject to clinical sign-off and pilot-owner review.", "kn": "ವೈದ್ಯಕೀಯ ಅನುಮೋದನೆ ಮತ್ತು ಪೈಲಟ್ ತಂಡದ ಪರಿಶೀಲನೆಗೆ ಒಳಪಟ್ಟಿವೆ.", "hi": "खुराक और पूर्णता सीमा चिकित्सकीय और पायलट समीक्षा के अधीन हैं।" }
+  "items": {
+    "contractionsPerSession": 8,
+    "sessionsPerDay": 3,
+    "durationWeeks": 12,
+    "durationDays": 84,
+    "completionThreshold": 0.8,
+    "completionThresholdProvisional": true,
+    "missedDaysBannerAfter": 2,
+    "sessions": [
+      { "id": 1, "icon": "sunrise", "labelKey": "content.plan.sessions.morning" },
+      { "id": 2, "icon": "sun", "labelKey": "content.plan.sessions.afternoon" },
+      { "id": 3, "icon": "moon", "labelKey": "content.plan.sessions.evening" }
+    ],
+    "participantCode": {
+      "prefix": "PS-",
+      "length": 4,
+      "alphabet": "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
+    },
+    "summaryKey": "content.plan.summary",
+    "signOffKey": "content.plan.signOff",
+    "sameForEveryoneKey": "content.plan.sameForEveryone",
+    "completionKey": "content.plan.completionProvisional",
+    "missedBannerKey": "content.plan.missedBanner",
+    "referredReadOnlyKey": "content.plan.referredReadOnly"
+  }
 }

@@ -9,37 +9,511 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutContentRouteImport } from './routes/about-content'
+import { Route as CardsRouteImport } from './routes/cards'
+import { Route as CheckInRouteImport } from './routes/check-in'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DataRouteImport } from './routes/data'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as PlanRouteImport } from './routes/plan'
+import { Route as SeatDemoRouteImport } from './routes/seat-demo'
+import { Route as VisitRouteImport } from './routes/visit'
+import { Route as VisitIndexRouteImport } from './routes/visit/index'
+import { Route as VisitAssessRouteImport } from './routes/visit/assess'
+import { Route as VisitCardsRouteImport } from './routes/visit/cards'
+import { Route as VisitDoneRouteImport } from './routes/visit/done'
+import { Route as VisitNextStepRouteImport } from './routes/visit/next-step'
+import { Route as VisitPlanRouteImport } from './routes/visit/plan'
+import { Route as VisitQuestionsRouteImport } from './routes/visit/questions'
+import { Route as VisitReferRouteImport } from './routes/visit/refer'
+import { Route as VisitSeatRouteImport } from './routes/visit/seat'
+import { Route as VisitStartRouteImport } from './routes/visit/start'
+import { Route as VisitWarningSignsRouteImport } from './routes/visit/warning-signs'
 
-export interface FileRoutesByFullPath {}
-export interface FileRoutesByTo {}
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutContentRoute = AboutContentRouteImport.update({
+  id: '/about-content',
+  path: '/about-content',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardsRoute = CardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckInRoute = CheckInRouteImport.update({
+  id: '/check-in',
+  path: '/check-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataRoute = DataRouteImport.update({
+  id: '/data',
+  path: '/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvidenceRoute = EvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanRoute = PlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeatDemoRoute = SeatDemoRouteImport.update({
+  id: '/seat-demo',
+  path: '/seat-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitRoute = VisitRouteImport.update({
+  id: '/visit',
+  path: '/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisitIndexRoute = VisitIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitAssessRoute = VisitAssessRouteImport.update({
+  id: '/assess',
+  path: '/assess',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitCardsRoute = VisitCardsRouteImport.update({
+  id: '/cards',
+  path: '/cards',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitDoneRoute = VisitDoneRouteImport.update({
+  id: '/done',
+  path: '/done',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitNextStepRoute = VisitNextStepRouteImport.update({
+  id: '/next-step',
+  path: '/next-step',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitPlanRoute = VisitPlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitQuestionsRoute = VisitQuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitReferRoute = VisitReferRouteImport.update({
+  id: '/refer',
+  path: '/refer',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitSeatRoute = VisitSeatRouteImport.update({
+  id: '/seat',
+  path: '/seat',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitStartRoute = VisitStartRouteImport.update({
+  id: '/start',
+  path: '/start',
+  getParentRoute: () => VisitRoute,
+} as any)
+const VisitWarningSignsRoute = VisitWarningSignsRouteImport.update({
+  id: '/warning-signs',
+  path: '/warning-signs',
+  getParentRoute: () => VisitRoute,
+} as any)
+
+export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
+  '/about-content': typeof AboutContentRoute
+  '/cards': typeof CardsRoute
+  '/check-in': typeof CheckInRoute
+  '/dashboard': typeof DashboardRoute
+  '/data': typeof DataRoute
+  '/demo': typeof DemoRoute
+  '/evidence': typeof EvidenceRoute
+  '/plan': typeof PlanRoute
+  '/seat-demo': typeof SeatDemoRoute
+  '/visit': typeof VisitRouteWithChildren
+  '/visit/assess': typeof VisitAssessRoute
+  '/visit/cards': typeof VisitCardsRoute
+  '/visit/done': typeof VisitDoneRoute
+  '/visit/next-step': typeof VisitNextStepRoute
+  '/visit/plan': typeof VisitPlanRoute
+  '/visit/questions': typeof VisitQuestionsRoute
+  '/visit/refer': typeof VisitReferRoute
+  '/visit/seat': typeof VisitSeatRoute
+  '/visit/start': typeof VisitStartRoute
+  '/visit/warning-signs': typeof VisitWarningSignsRoute
+  '/visit/': typeof VisitIndexRoute
+}
+export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/about-content': typeof AboutContentRoute
+  '/cards': typeof CardsRoute
+  '/check-in': typeof CheckInRoute
+  '/dashboard': typeof DashboardRoute
+  '/data': typeof DataRoute
+  '/demo': typeof DemoRoute
+  '/evidence': typeof EvidenceRoute
+  '/plan': typeof PlanRoute
+  '/seat-demo': typeof SeatDemoRoute
+  '/visit/assess': typeof VisitAssessRoute
+  '/visit/cards': typeof VisitCardsRoute
+  '/visit/done': typeof VisitDoneRoute
+  '/visit/next-step': typeof VisitNextStepRoute
+  '/visit/plan': typeof VisitPlanRoute
+  '/visit/questions': typeof VisitQuestionsRoute
+  '/visit/refer': typeof VisitReferRoute
+  '/visit/seat': typeof VisitSeatRoute
+  '/visit/start': typeof VisitStartRoute
+  '/visit/warning-signs': typeof VisitWarningSignsRoute
+  '/visit': typeof VisitIndexRoute
+}
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/about-content': typeof AboutContentRoute
+  '/cards': typeof CardsRoute
+  '/check-in': typeof CheckInRoute
+  '/dashboard': typeof DashboardRoute
+  '/data': typeof DataRoute
+  '/demo': typeof DemoRoute
+  '/evidence': typeof EvidenceRoute
+  '/plan': typeof PlanRoute
+  '/seat-demo': typeof SeatDemoRoute
+  '/visit': typeof VisitRouteWithChildren
+  '/visit/assess': typeof VisitAssessRoute
+  '/visit/cards': typeof VisitCardsRoute
+  '/visit/done': typeof VisitDoneRoute
+  '/visit/next-step': typeof VisitNextStepRoute
+  '/visit/plan': typeof VisitPlanRoute
+  '/visit/questions': typeof VisitQuestionsRoute
+  '/visit/refer': typeof VisitReferRoute
+  '/visit/seat': typeof VisitSeatRoute
+  '/visit/start': typeof VisitStartRoute
+  '/visit/warning-signs': typeof VisitWarningSignsRoute
+  '/visit/': typeof VisitIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: never
+  fullPaths:
+    | '/'
+    | '/about-content'
+    | '/cards'
+    | '/check-in'
+    | '/dashboard'
+    | '/data'
+    | '/demo'
+    | '/evidence'
+    | '/plan'
+    | '/seat-demo'
+    | '/visit'
+    | '/visit/assess'
+    | '/visit/cards'
+    | '/visit/done'
+    | '/visit/next-step'
+    | '/visit/plan'
+    | '/visit/questions'
+    | '/visit/refer'
+    | '/visit/seat'
+    | '/visit/start'
+    | '/visit/warning-signs'
+    | '/visit/'
   fileRoutesByTo: FileRoutesByTo
-  to: never
-  id: '__root__'
+  to:
+    | '/'
+    | '/about-content'
+    | '/cards'
+    | '/check-in'
+    | '/dashboard'
+    | '/data'
+    | '/demo'
+    | '/evidence'
+    | '/plan'
+    | '/seat-demo'
+    | '/visit/assess'
+    | '/visit/cards'
+    | '/visit/done'
+    | '/visit/next-step'
+    | '/visit/plan'
+    | '/visit/questions'
+    | '/visit/refer'
+    | '/visit/seat'
+    | '/visit/start'
+    | '/visit/warning-signs'
+    | '/visit'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-content'
+    | '/cards'
+    | '/check-in'
+    | '/dashboard'
+    | '/data'
+    | '/demo'
+    | '/evidence'
+    | '/plan'
+    | '/seat-demo'
+    | '/visit'
+    | '/visit/assess'
+    | '/visit/cards'
+    | '/visit/done'
+    | '/visit/next-step'
+    | '/visit/plan'
+    | '/visit/questions'
+    | '/visit/refer'
+    | '/visit/seat'
+    | '/visit/start'
+    | '/visit/warning-signs'
+    | '/visit/'
   fileRoutesById: FileRoutesById
 }
-export interface RootRouteChildren {}
-
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {}
+export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  AboutContentRoute: typeof AboutContentRoute
+  CardsRoute: typeof CardsRoute
+  CheckInRoute: typeof CheckInRoute
+  DashboardRoute: typeof DashboardRoute
+  DataRoute: typeof DataRoute
+  DemoRoute: typeof DemoRoute
+  EvidenceRoute: typeof EvidenceRoute
+  PlanRoute: typeof PlanRoute
+  SeatDemoRoute: typeof SeatDemoRoute
+  VisitRoute: typeof VisitRouteWithChildren
 }
 
-const rootRouteChildren: RootRouteChildren = {}
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-content': {
+      id: '/about-content'
+      path: '/about-content'
+      fullPath: '/about-content'
+      preLoaderRoute: typeof AboutContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cards': {
+      id: '/cards'
+      path: '/cards'
+      fullPath: '/cards'
+      preLoaderRoute: typeof CardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/check-in': {
+      id: '/check-in'
+      path: '/check-in'
+      fullPath: '/check-in'
+      preLoaderRoute: typeof CheckInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data': {
+      id: '/data'
+      path: '/data'
+      fullPath: '/data'
+      preLoaderRoute: typeof DataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evidence': {
+      id: '/evidence'
+      path: '/evidence'
+      fullPath: '/evidence'
+      preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plan': {
+      id: '/plan'
+      path: '/plan'
+      fullPath: '/plan'
+      preLoaderRoute: typeof PlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seat-demo': {
+      id: '/seat-demo'
+      path: '/seat-demo'
+      fullPath: '/seat-demo'
+      preLoaderRoute: typeof SeatDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit': {
+      id: '/visit'
+      path: '/visit'
+      fullPath: '/visit'
+      preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visit/': {
+      id: '/visit/'
+      path: '/'
+      fullPath: '/visit/'
+      preLoaderRoute: typeof VisitIndexRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/assess': {
+      id: '/visit/assess'
+      path: '/assess'
+      fullPath: '/visit/assess'
+      preLoaderRoute: typeof VisitAssessRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/cards': {
+      id: '/visit/cards'
+      path: '/cards'
+      fullPath: '/visit/cards'
+      preLoaderRoute: typeof VisitCardsRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/done': {
+      id: '/visit/done'
+      path: '/done'
+      fullPath: '/visit/done'
+      preLoaderRoute: typeof VisitDoneRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/next-step': {
+      id: '/visit/next-step'
+      path: '/next-step'
+      fullPath: '/visit/next-step'
+      preLoaderRoute: typeof VisitNextStepRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/plan': {
+      id: '/visit/plan'
+      path: '/plan'
+      fullPath: '/visit/plan'
+      preLoaderRoute: typeof VisitPlanRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/questions': {
+      id: '/visit/questions'
+      path: '/questions'
+      fullPath: '/visit/questions'
+      preLoaderRoute: typeof VisitQuestionsRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/refer': {
+      id: '/visit/refer'
+      path: '/refer'
+      fullPath: '/visit/refer'
+      preLoaderRoute: typeof VisitReferRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/seat': {
+      id: '/visit/seat'
+      path: '/seat'
+      fullPath: '/visit/seat'
+      preLoaderRoute: typeof VisitSeatRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/start': {
+      id: '/visit/start'
+      path: '/start'
+      fullPath: '/visit/start'
+      preLoaderRoute: typeof VisitStartRouteImport
+      parentRoute: typeof VisitRoute
+    }
+    '/visit/warning-signs': {
+      id: '/visit/warning-signs'
+      path: '/warning-signs'
+      fullPath: '/visit/warning-signs'
+      preLoaderRoute: typeof VisitWarningSignsRouteImport
+      parentRoute: typeof VisitRoute
+    }
+  }
+}
+
+interface VisitRouteChildren {
+  VisitAssessRoute: typeof VisitAssessRoute
+  VisitCardsRoute: typeof VisitCardsRoute
+  VisitDoneRoute: typeof VisitDoneRoute
+  VisitNextStepRoute: typeof VisitNextStepRoute
+  VisitPlanRoute: typeof VisitPlanRoute
+  VisitQuestionsRoute: typeof VisitQuestionsRoute
+  VisitReferRoute: typeof VisitReferRoute
+  VisitSeatRoute: typeof VisitSeatRoute
+  VisitStartRoute: typeof VisitStartRoute
+  VisitWarningSignsRoute: typeof VisitWarningSignsRoute
+  VisitIndexRoute: typeof VisitIndexRoute
+}
+
+const VisitRouteChildren: VisitRouteChildren = {
+  VisitAssessRoute: VisitAssessRoute,
+  VisitCardsRoute: VisitCardsRoute,
+  VisitDoneRoute: VisitDoneRoute,
+  VisitNextStepRoute: VisitNextStepRoute,
+  VisitPlanRoute: VisitPlanRoute,
+  VisitQuestionsRoute: VisitQuestionsRoute,
+  VisitReferRoute: VisitReferRoute,
+  VisitSeatRoute: VisitSeatRoute,
+  VisitStartRoute: VisitStartRoute,
+  VisitWarningSignsRoute: VisitWarningSignsRoute,
+  VisitIndexRoute: VisitIndexRoute,
+}
+
+const VisitRouteWithChildren = VisitRoute._addFileChildren(VisitRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  AboutContentRoute: AboutContentRoute,
+  CardsRoute: CardsRoute,
+  CheckInRoute: CheckInRoute,
+  DashboardRoute: DashboardRoute,
+  DataRoute: DataRoute,
+  DemoRoute: DemoRoute,
+  EvidenceRoute: EvidenceRoute,
+  PlanRoute: PlanRoute,
+  SeatDemoRoute: SeatDemoRoute,
+  VisitRoute: VisitRouteWithChildren,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

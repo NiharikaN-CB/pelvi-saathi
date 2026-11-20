@@ -1,17 +1,45 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+// SPEC §5.1 route table.
+const SPEC_ROUTES = [
+  "/",
+  "/visit/start",
+  "/visit/questions",
+  "/visit/warning-signs",
+  "/visit/next-step",
+  "/visit/refer",
+  "/visit/assess",
+  "/visit/seat",
+  "/visit/cards",
+  "/visit/plan",
+  "/visit/done",
+  "/seat-demo",
+  "/cards",
+  "/plan",
+  "/check-in",
+  "/dashboard",
+  "/evidence",
+  "/data",
+  "/demo",
+  "/about-content",
+];
+
+// Match routes without rendering: jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  const router = createRouter({ routeTree });
 
-    const matches = router.matchRoutes("/");
+  it.each(SPEC_ROUTES)("matches a page for %s", (path) => {
+    const matches = router.matchRoutes(path);
+    const leaf = matches.at(-1);
+    expect(leaf?.routeId).not.toBe(rootRouteId);
+    expect(leaf?.pathname.replace(/\/$/, "") || "/").toBe(path);
+  });
 
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  it("does not match a page for unknown paths (renders the 404)", () => {
+    const matches = router.matchRoutes("/no-such-page");
+    expect(matches.at(-1)?.routeId).toBe(rootRouteId);
   });
 });

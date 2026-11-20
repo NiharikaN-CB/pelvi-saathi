@@ -1,10 +1,12 @@
 {
   "contentVersion": "0.1.0",
   "reviewStatus": "draft",
+  "source": "Adapted from the 3IQ concept; wording pending clinical review.",
+  "noteKey": "content.screening.note",
+  "answerOptions": ["yes", "no"],
   "items": [
-    { "id": "q1", "en": "Do you leak urine when you cough, sneeze, laugh or lift something heavy?", "kn": "ನೀವು ಕೆಮ್ಮುವಾಗ, ಸೀನುವಾಗ, ನಗುವಾಗ ಅಥವಾ ಭಾರವಾದದ್ದನ್ನು ಎತ್ತುವಾಗ ಮೂತ್ರ ಸೋರಿಕೆಯಾಗುತ್ತದೆಯೇ?", "hi": "क्या खाँसने, छींकने, हँसने या कोई भारी चीज़ उठाने पर पेशाब निकलता है?" },
-    { "id": "q2", "en": "Do you leak urine when you feel a sudden, strong urge to pass urine and can't reach the toilet in time?", "kn": "ಮೂತ್ರ ವಿಸರ್ಜನೆಗೆ ಹಠಾತ್ ಬಲವಾದ ತುರ್ತು ಬಂದಾಗ ಶೌಚಾಲಯಕ್ಕೆ ಸಮಯಕ್ಕೆ ತಲುಪದಿದ್ದರೆ ಮೂತ್ರ ಸೋರಿಕೆಯಾಗುತ್ತದೆಯೇ?", "hi": "क्या पेशाब की अचानक तेज़ इच्छा होने पर समय से शौचालय न पहुँच पाने के कारण पेशाब निकलता है?" },
-    { "id": "q3", "en": "Do these symptoms bother you or limit your daily activities?", "kn": "ಈ ಲಕ್ಷಣಗಳು ನಿಮಗೆ ತೊಂದರೆ ಉಂಟುಮಾಡುತ್ತವೆಯೇ ಅಥವಾ ದೈನಂದಿನ ಕೆಲಸಗಳನ್ನು ಮಿತಿಗೊಳಿಸುತ್ತವೆಯೇ?", "hi": "क्या ये लक्षण आपको परेशान करते हैं या रोज़मर्रा के कामों में रुकावट डालते हैं?" }
-  ],
-  "note": { "en": "These questions help decide the next step. They do not diagnose any condition.", "kn": "ಮುಂದಿನ ಹೆಜ್ಜೆಯನ್ನು ನಿರ್ಧರಿಸಲು ಈ ಪ್ರಶ್ನೆಗಳು ಸಹಾಯ ಮಾಡುತ್ತವೆ. ಇವು ಯಾವುದೇ ಸ್ಥಿತಿಯನ್ನು ಪತ್ತೆಹಚ್ಚುವುದಿಲ್ಲ.", "hi": "ये सवाल अगला कदम तय करने में मदद करते हैं। इनसे किसी बीमारी की पहचान नहीं होती।" }
+    { "id": "q1", "textKey": "content.screening.q1" },
+    { "id": "q2", "textKey": "content.screening.q2" },
+    { "id": "q3", "textKey": "content.screening.q3" }
+  ]
 }
