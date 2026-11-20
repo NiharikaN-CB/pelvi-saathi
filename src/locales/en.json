@@ -547,5 +547,97 @@
       "done": "All data on this device has been erased",
       "failed": "The data could not be erased. Please try again."
     }
+  },
+  "visit": {
+    "header": {
+      "progress": "Visit progress",
+      "endVisit": "End visit"
+    },
+    "steps": {
+      "screen": "Screen",
+      "show": "Show",
+      "practise": "Practise",
+      "refer": "Refer",
+      "assess": "Assess",
+      "label": "Step {{n}} of {{total}}: {{label}}",
+      "done": "done",
+      "current": "current step"
+    },
+    "end": {
+      "title": "End this visit?",
+      "body": "The answers given so far will be discarded. Nothing from this visit will be saved.",
+      "confirm": "Yes, end visit",
+      "cancel": "Keep going",
+      "ended": "The visit was ended. Nothing was saved."
+    },
+    "draft": {
+      "found": "An unfinished visit was found from {{time}}.",
+      "resume": "Resume",
+      "discard": "Discard",
+      "discardTitle": "Discard the unfinished visit?",
+      "discardBody": "Its answers will be deleted. Nothing else changes.",
+      "discardConfirm": "Yes, discard",
+      "discarded": "The unfinished visit was discarded"
+    },
+    "start": {
+      "eyebrow": "Step 1 · Before you begin",
+      "scriptTitle": "Read this to her",
+      "script": {
+        "purpose": "PelviSathi is a simple exercise aid. It helps women practise pelvic-floor exercises with guidance.",
+        "voluntary": "Taking part is your choice.",
+        "stop": "You can stop at any time.",
+        "privacy": "We do not write down your name or phone number, and we do not take any photo."
+      },
+      "privacyTitle": "Before any question",
+      "privacy": {
+        "private": "We are in a private place, or others have stepped away.",
+        "gentle": "I will ask the questions gently and privately."
+      },
+      "consentQuestion": "Does she agree to continue?",
+      "continue": "Continue to the questions",
+      "close": "Close the visit",
+      "needPrivacy": "Tick both privacy items before continuing.",
+      "needConsent": "Choose Yes or No.",
+      "declinedTitle": "Thank her",
+      "declinedBody": "Thank her. She can ask for this support at any later visit.",
+      "declinedSaved": "Nothing from this visit has been saved."
+    },
+    "questions": {
+      "eyebrow": "Step 2 · Three questions",
+      "progress": "Question {{current}} of {{total}}",
+      "pleaseAnswer": "Please answer this question",
+      "nextQuestion": "Next question",
+      "previousQuestion": "Previous question",
+      "continue": "Continue to warning signs",
+      "incomplete": "Please answer all 3 questions to continue."
+    },
+    "warning": {
+      "eyebrow": "Step 3 · Warning signs",
+      "choose": "Tick the signs that apply, or tick “None of these signs are present”.",
+      "continue": "Continue to next step"
+    },
+    "nextStep": {
+      "eyebrow": "Step 4 · Next step",
+      "recapTitle": "Answers",
+      "warningTitle": "Warning signs",
+      "outcomeTitle": "Next step"
+    },
+    "refer": {
+      "eyebrow": "Referral",
+      "reportedTitle": "Reported at this visit"
+    },
+    "assess": {
+      "eyebrow": "Seek assessment"
+    },
+    "finish": "Finish visit",
+    "saveFailed": "The visit could not be saved. Please try again.",
+    "done": {
+      "eyebrow": "Visit complete",
+      "outcome": "Outcome",
+      "code": "Participant code",
+      "saved": "Saved on this device",
+      "next": "Next: check in at the next visit",
+      "startAnother": "Start another visit"
+    }
   }
 }

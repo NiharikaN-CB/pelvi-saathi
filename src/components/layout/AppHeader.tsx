@@ -86,11 +86,15 @@ function NavMenu({
 
 /**
  * Global header (SPEC §5.2): wordmark with starburst, language switcher and
- * offline dot on every screen; full top navigation from 768px up.
+ * offline dot on every screen; full top navigation from 768px up, except
+ * during a visit.
  */
 export function AppHeader() {
   const { t } = useT();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // During a visit the visit header replaces all navigation (SPEC §5.2), so a
+  // flagged visit has no link into seat, cards or plan content (SPEC §4.4).
+  const inVisit = pathname.startsWith("/visit");
   return (
     <header className="no-print border-b border-hairline bg-cream md:sticky md:top-0 md:z-30">
       <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2">
@@ -100,37 +104,39 @@ export function AppHeader() {
         </div>
         <LanguageSwitcher />
       </div>
-      <nav
-        aria-label={t("nav.main")}
-        className="mx-auto hidden w-full max-w-[1120px] px-4 pb-2 md:block"
-      >
-        <ul className="flex flex-wrap items-center gap-1">
-          {PRIMARY_NAV.map((item) => {
-            const active = isActivePath(pathname, item.to);
-            return (
-              <li key={item.to}>
-                <Link
-                  to={item.to}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(navLinkClass, active && navLinkActive)}
-                >
-                  <item.icon className="size-5" aria-hidden="true" strokeWidth={1.75} />
-                  {t(item.labelKey)}
-                </Link>
-              </li>
-            );
-          })}
-          <li>
-            <NavMenu labelKey="nav.learn" items={LEARN_NAV} pathname={pathname} />
-          </li>
-          <li>
-            <NavMenu labelKey="nav.supervisor" items={SUPERVISOR_NAV} pathname={pathname} />
-          </li>
-          <li>
-            <NavMenu labelKey="nav.more" items={OTHER_NAV} pathname={pathname} />
-          </li>
-        </ul>
-      </nav>
+      {!inVisit && (
+        <nav
+          aria-label={t("nav.main")}
+          className="mx-auto hidden w-full max-w-[1120px] px-4 pb-2 md:block"
+        >
+          <ul className="flex flex-wrap items-center gap-1">
+            {PRIMARY_NAV.map((item) => {
+              const active = isActivePath(pathname, item.to);
+              return (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(navLinkClass, active && navLinkActive)}
+                  >
+                    <item.icon className="size-5" aria-hidden="true" strokeWidth={1.75} />
+                    {t(item.labelKey)}
+                  </Link>
+                </li>
+              );
+            })}
+            <li>
+              <NavMenu labelKey="nav.learn" items={LEARN_NAV} pathname={pathname} />
+            </li>
+            <li>
+              <NavMenu labelKey="nav.supervisor" items={SUPERVISOR_NAV} pathname={pathname} />
+            </li>
+            <li>
+              <NavMenu labelKey="nav.more" items={OTHER_NAV} pathname={pathname} />
+            </li>
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

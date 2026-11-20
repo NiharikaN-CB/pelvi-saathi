@@ -91,9 +91,10 @@ export async function setSetting(key: SettingKey, value: boolean): Promise<void>
 /* Visit drafts (SPEC §6.2, FR-VIS-07)                                 */
 /* ------------------------------------------------------------------ */
 
-export function emptyDraftData(): VisitDraftData {
+export function emptyDraftData(startedAt: number = Date.now()): VisitDraftData {
   return {
     consent: true,
+    startedAt,
     privacyChecks: [],
     answers: { q1: null, q2: null, q3: null },
     warningSigns: [],
@@ -114,7 +115,7 @@ export async function createVisitDraft(
   const draft: DraftRecord = {
     id: uuid(),
     step: "questions",
-    data: { ...emptyDraftData(), privacyChecks },
+    data: { ...emptyDraftData(now), privacyChecks },
     updatedAt: now,
   };
   await db().drafts.put(draft);

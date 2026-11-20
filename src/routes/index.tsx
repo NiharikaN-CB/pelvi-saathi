@@ -15,6 +15,7 @@ import { Blossom } from "@/components/art/Blossom";
 import { LineArtFace } from "@/components/art/LineArtFace";
 import { Starburst } from "@/components/art/Starburst";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { DraftBanner } from "@/components/visit/DraftBanner";
 import { useDocumentTitle } from "@/components/layout/Page";
 import {
   Accordion,
@@ -106,6 +107,9 @@ function HomePage() {
       </section>
 
       <div className="mx-auto w-full max-w-[1120px] px-4 pb-12">
+        {/* Unfinished visit (SPEC §6.1, journey 4) */}
+        <DraftBanner className="mt-8" />
+
         {/* Language selection in the main content (SPEC §6.1) */}
         <section
           aria-labelledby="choose-language"

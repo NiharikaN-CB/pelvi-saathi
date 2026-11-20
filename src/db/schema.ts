@@ -26,6 +26,8 @@ export interface SettingRecord {
 /** In-progress visit answers. Answers are null until explicitly chosen (unanswered ≠ No). */
 export interface VisitDraftData {
   consent: true;
+  /** When consent was given (becomes the visit record's createdAt). */
+  startedAt: number;
   privacyChecks: string[];
   answers: { q1: YesNo | null; q2: YesNo | null; q3: YesNo | null };
   warningSigns: string[];

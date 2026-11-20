@@ -66,10 +66,10 @@ describe("app shell and Home", () => {
     expect(screen.getAllByRole("banner")).toHaveLength(1);
   });
 
-  it("hides the mobile bottom nav during a visit", async () => {
+  it("hides all navigation during a visit (the visit header takes over)", async () => {
     await renderAt("/visit/start");
     await screen.findByRole("heading", { level: 1, name: en.pages.visitStart });
-    // Only the desktop top nav remains; the mobile bottom nav is not rendered.
-    expect(screen.getAllByRole("navigation", { name: en.nav.main })).toHaveLength(1);
+    expect(screen.queryAllByRole("navigation", { name: en.nav.main })).toHaveLength(0);
+    expect(screen.getByRole("button", { name: en.visit.header.endVisit })).toBeInTheDocument();
   });
 });

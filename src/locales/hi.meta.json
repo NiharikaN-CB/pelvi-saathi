@@ -1418,5 +1418,261 @@
   "pages.visitWarningSigns": {
     "reviewed": false,
     "safetyCritical": false
+  },
+  "visit.assess.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.done.code": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.done.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.done.next": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.done.outcome": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.done.saved": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.done.startAnother": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.discard": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.discardBody": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.discardConfirm": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.discardTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.discarded": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.found": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.draft.resume": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.end.body": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.end.cancel": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.end.confirm": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.end.ended": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.end.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.finish": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.header.endVisit": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.header.progress": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.nextStep.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.nextStep.outcomeTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.nextStep.recapTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.nextStep.warningTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.continue": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.incomplete": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.nextQuestion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.pleaseAnswer": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.previousQuestion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.questions.progress": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.refer.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.refer.reportedTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.saveFailed": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.start.close": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.consentQuestion": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.continue": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.declinedBody": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.declinedSaved": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.declinedTitle": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.needConsent": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.needPrivacy": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.privacy.gentle": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.privacy.private": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.privacyTitle": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.script.privacy": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.script.purpose": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.script.stop": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.script.voluntary": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.start.scriptTitle": {
+    "reviewed": false,
+    "safetyCritical": true
+  },
+  "visit.steps.assess": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.current": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.done": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.label": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.practise": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.refer": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.screen": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.steps.show": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.warning.choose": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.warning.continue": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "visit.warning.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
   }
 }
