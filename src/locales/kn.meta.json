@@ -1,4 +1,88 @@
 {
+  "aboutContent.appVersion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.approved": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.complete": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.contentVersion": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.counts": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.draft": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.file": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.filesTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.gateFail": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.gateOk": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.languagesTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.lead": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.missingTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.noneMissing": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.released": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.safetyCritical": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.source": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.status": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.unreviewedTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "aboutContent.version": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
   "app.description": {
     "reviewed": false,
     "safetyCritical": false
@@ -1395,6 +1479,114 @@
     "reviewed": false,
     "safetyCritical": false
   },
+  "demoMode.exit": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.finished": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.finishedBody": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.lead": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.next": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.pause": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.play": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.previous": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.remaining": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.restart": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.sandbox": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.start": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.stepOf": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.card": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.checkin": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.consent": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.dashboard": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.home": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.language": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.nextStep": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.plan": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.questions": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.referral": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.seat": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.tracker": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "demoMode.steps.warning": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
   "error.body": {
     "reviewed": false,
     "safetyCritical": false
@@ -1408,6 +1600,18 @@
     "safetyCritical": false
   },
   "error.title": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "evidencePage.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "evidencePage.positioningEyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "evidencePage.referencesEyebrow": {
     "reviewed": false,
     "safetyCritical": false
   },

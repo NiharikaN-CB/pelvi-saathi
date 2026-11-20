@@ -90,7 +90,8 @@ describe("dashboard (FR-DASH-01 to -03)", () => {
     expect(value("adherence")).toHaveTextContent("0%");
     expect(screen.queryByTestId("demo-section")).toBeNull();
     for (const n of ["48", "39", "17"]) expect(screen.queryByText(n)).toBeNull();
-    expect(screen.getByRole("switch", { name: en.dashboard.demoToggle })).toHaveAttribute(
+    // The toggle appears once the setting has loaded from IndexedDB.
+    expect(await screen.findByRole("switch", { name: en.dashboard.demoToggle })).toHaveAttribute(
       "aria-checked",
       "false",
     );
@@ -103,7 +104,7 @@ describe("dashboard (FR-DASH-01 to -03)", () => {
     await waitFor(() => expect(value("screened")).toHaveTextContent("1"));
     const before = await countRecords();
 
-    await click(screen.getByRole("switch", { name: en.dashboard.demoToggle }));
+    await click(await screen.findByRole("switch", { name: en.dashboard.demoToggle }));
     const demo = await screen.findByTestId("demo-section");
     expect(within(demo).getByText(en.content.demo.caption)).toBeInTheDocument();
     const tiles = { screened: "48", referred: "6", started: "39", completed: "17" };
