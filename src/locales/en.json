@@ -753,5 +753,31 @@
     "completedNote": "She has reached the end of the 12-week plan and meets the provisional completion rule.",
     "openTracker": "Open her tracker",
     "another": "Start another check-in"
+  },
+  "dashboard": {
+    "eyebrow": "Supervisor",
+    "lead": "Counts of what has been recorded on this device.",
+    "realTitle": "Real entries on this device",
+    "rangeLabel": "Period",
+    "ranges": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "all": "All time"
+    },
+    "info": "About “{{metric}}”",
+    "definition": "How it is counted",
+    "caveat": "Please note",
+    "sessions": "{{done}} of {{total}} sessions",
+    "empty": "No real entries yet. Start a visit to record one.",
+    "sourceTitle": "Tracker used, by plan week",
+    "source": {
+      "app": "App",
+      "paper": "Paper",
+      "both": "Both",
+      "none": "Not recorded"
+    },
+    "footer": "Operational counts are not clinical outcomes.",
+    "demoToggle": "Show demo data on dashboard",
+    "demoToggleHelp": "Off by default. Demo figures are never mixed with real entries."
   }
 }

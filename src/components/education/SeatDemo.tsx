@@ -65,14 +65,17 @@ export function SeatDemo({
           id={switchId}
           checked={unavailable}
           onCheckedChange={onUnavailableChange}
+          aria-describedby={`${switchId}-help`}
           className="mt-1 h-7 w-12 shrink-0 data-[state=checked]:bg-forest"
         />
-        <label htmlFor={switchId} className="cursor-pointer">
-          <span className="block text-body font-bold">{t(seat.fallback.toggleKey)}</span>
-          <span className="block text-small text-muted-foreground">
+        <div>
+          <label htmlFor={switchId} className="block cursor-pointer text-body font-bold">
+            {t(seat.fallback.toggleKey)}
+          </label>
+          <p id={`${switchId}-help`} className="text-small text-muted-foreground">
             {t("seatDemo.unavailableHelp")}
-          </span>
-        </label>
+          </p>
+        </div>
       </div>
 
       {unavailable ? (

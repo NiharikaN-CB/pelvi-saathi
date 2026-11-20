@@ -951,6 +951,86 @@
     "reviewed": false,
     "safetyCritical": true
   },
+  "dashboard.caveat": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.definition": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.demoToggle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.demoToggleHelp": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.empty": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.eyebrow": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.footer": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.info": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.lead": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.rangeLabel": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.ranges.30d": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.ranges.7d": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.ranges.all": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.realTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.sessions": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.source.app": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.source.both": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.source.none": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.source.paper": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
+  "dashboard.sourceTitle": {
+    "reviewed": false,
+    "safetyCritical": false
+  },
   "data.browserStorage.body": {
     "reviewed": false,
     "safetyCritical": false
