@@ -684,5 +684,69 @@
       "legend": "Tick one box for each practice: morning, afternoon and evening.",
       "encourage": "Missed a day? That's okay. Pick up again the next day."
     }
+  },
+  "participants": {
+    "chooseTitle": "Choose a participant",
+    "search": "Search or enter code",
+    "searchHelp": "Type the code from her paper tracker, for example PS-7KXQ.",
+    "filterLabel": "Show",
+    "all": "All",
+    "empty": "No participants on this device yet. A code is created when a plan is issued during a visit.",
+    "noMatch": "No participant matches this code.",
+    "startedOn": "Started {{date}}",
+    "weekOf": "Week {{week}} of {{total}}",
+    "change": "Choose another participant"
+  },
+  "tracker": {
+    "lead": "Open a participant's tracker to tick sessions. No account is needed.",
+    "title": "Tracker for {{code}}",
+    "weekSelector": "Choose a week",
+    "weekShort": "W{{n}}",
+    "weekLong": "Week {{n}}",
+    "weekProgress": "This week: {{done}} of {{total}} sessions",
+    "overall": "{{done}} of {{total}} sessions",
+    "adherence": "Practice so far: {{percent}}% of sessions (self-reported)",
+    "today": "Today",
+    "notYet": "Not yet",
+    "beforeStart": "The plan starts on {{date}}.",
+    "sessionAria": "{{session}}, {{date}}",
+    "startCheckin": "Start check-in for this participant",
+    "readOnly": "This tracker can no longer be changed."
+  },
+  "checkinPage": {
+    "lead": "Follow up with a woman on her 12-week plan.",
+    "steps": {
+      "choose": "Choose participant",
+      "review": "Review practice",
+      "safety": "Safety re-check",
+      "outcome": "Outcome"
+    },
+    "stepOf": "Step {{n}} of {{total}}: {{label}}",
+    "summary": {
+      "start": "Start date",
+      "week": "Current week",
+      "adherence": "Practice so far (self-reported)"
+    },
+    "sourceQuestion": "Which tracker did she use?",
+    "source": {
+      "app": "App tracker",
+      "paper": "Paper tracker"
+    },
+    "sourceRequired": "Please choose the tracker she used.",
+    "paperHelp": "For each week, count the days she practised. It is fine if some days were missed.",
+    "daysForWeek": "Week {{n}}: days practised",
+    "decrease": "Fewer days in week {{n}}",
+    "increase": "More days in week {{n}}",
+    "appSummary": "{{done}} of {{expected}} sessions ticked so far.",
+    "encourage": "Every session counts. Thank her for keeping going.",
+    "safetyIntro": "Ask again about warning signs, even if she feels well.",
+    "symptomsRequired": "Please choose one.",
+    "seeOutcome": "See the outcome",
+    "save": "Save check-in",
+    "saved": "Check-in saved on this device",
+    "statusNow": "Status: {{status}}",
+    "completedNote": "She has reached the end of the 12-week plan and meets the provisional completion rule.",
+    "openTracker": "Open her tracker",
+    "another": "Start another check-in"
   }
 }
