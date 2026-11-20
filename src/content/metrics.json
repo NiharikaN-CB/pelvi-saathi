@@ -1,12 +1,38 @@
 {
-  "contentVersion": "0.1.0",
+  "contentVersion": "0.2.0",
   "reviewStatus": "draft",
   "source": "Provisional definitions (SPEC §9.3); pending pilot-owner approval.",
   "items": [
-    { "id": "screened", "labelKey": "content.metrics.screened.label", "definitionKey": "content.metrics.screened.definition", "caveatKey": "content.metrics.screened.caveat" },
-    { "id": "referred", "labelKey": "content.metrics.referred.label", "definitionKey": "content.metrics.referred.definition", "caveatKey": "content.metrics.referred.caveat" },
-    { "id": "started", "labelKey": "content.metrics.started.label", "definitionKey": "content.metrics.started.definition", "caveatKey": "content.metrics.started.caveat" },
-    { "id": "completed", "labelKey": "content.metrics.completed.label", "definitionKey": "content.metrics.completed.definition", "caveatKey": "content.metrics.completed.caveat" },
-    { "id": "adherence", "labelKey": "content.metrics.adherence.label", "definitionKey": "content.metrics.adherence.definition", "caveatKey": "content.metrics.adherence.caveat", "unit": "percent" }
+    {
+      "id": "screened",
+      "labelKey": "content.metrics.screened.label",
+      "definitionKey": "content.metrics.screened.definition",
+      "caveatKey": "content.metrics.screened.caveat"
+    },
+    {
+      "id": "referred",
+      "labelKey": "content.metrics.referred.label",
+      "definitionKey": "content.metrics.referred.definition",
+      "caveatKey": "content.metrics.referred.caveat"
+    },
+    {
+      "id": "started",
+      "labelKey": "content.metrics.started.label",
+      "definitionKey": "content.metrics.started.definition",
+      "caveatKey": "content.metrics.started.caveat"
+    },
+    {
+      "id": "completed",
+      "labelKey": "content.metrics.completed.label",
+      "definitionKey": "content.metrics.completed.definition",
+      "caveatKey": "content.metrics.completed.caveat"
+    },
+    {
+      "id": "adherence",
+      "labelKey": "content.metrics.adherence.label",
+      "definitionKey": "content.metrics.adherence.definition",
+      "caveatKey": "content.metrics.adherence.caveat",
+      "unit": "percent"
+    }
   ]
 }

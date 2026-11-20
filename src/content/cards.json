@@ -3,11 +3,48 @@
   "reviewStatus": "draft",
   "redFlagKey": "content.warningSigns.redFlag",
   "items": [
-    { "id": "position", "illustration": "position", "titleKey": "content.cards.position.title", "bodyKey": "content.cards.position.body", "altKey": "content.cards.position.alt" },
-    { "id": "breathe", "illustration": "breathe", "titleKey": "content.cards.breathe.title", "bodyKey": "content.cards.breathe.body", "altKey": "content.cards.breathe.alt" },
-    { "id": "lift", "illustration": "lift", "titleKey": "content.cards.lift.title", "bodyKey": "content.cards.lift.body", "altKey": "content.cards.lift.alt" },
-    { "id": "relax", "illustration": "relax", "titleKey": "content.cards.relax.title", "bodyKey": "content.cards.relax.body", "altKey": "content.cards.relax.alt" },
-    { "id": "avoid", "illustration": "avoid", "titleKey": "content.cards.avoid.title", "bodyKey": "content.cards.avoid.body", "altKey": "content.cards.avoid.alt" },
-    { "id": "repeat", "illustration": "repeat", "titleKey": "content.cards.repeat.title", "bodyKey": "content.cards.repeat.body", "altKey": "content.cards.repeat.alt", "usesPlanDose": true }
+    {
+      "id": "position",
+      "illustration": "position",
+      "titleKey": "content.cards.position.title",
+      "bodyKey": "content.cards.position.body",
+      "altKey": "content.cards.position.alt"
+    },
+    {
+      "id": "breathe",
+      "illustration": "breathe",
+      "titleKey": "content.cards.breathe.title",
+      "bodyKey": "content.cards.breathe.body",
+      "altKey": "content.cards.breathe.alt"
+    },
+    {
+      "id": "lift",
+      "illustration": "lift",
+      "titleKey": "content.cards.lift.title",
+      "bodyKey": "content.cards.lift.body",
+      "altKey": "content.cards.lift.alt"
+    },
+    {
+      "id": "relax",
+      "illustration": "relax",
+      "titleKey": "content.cards.relax.title",
+      "bodyKey": "content.cards.relax.body",
+      "altKey": "content.cards.relax.alt"
+    },
+    {
+      "id": "avoid",
+      "illustration": "avoid",
+      "titleKey": "content.cards.avoid.title",
+      "bodyKey": "content.cards.avoid.body",
+      "altKey": "content.cards.avoid.alt"
+    },
+    {
+      "id": "repeat",
+      "illustration": "repeat",
+      "titleKey": "content.cards.repeat.title",
+      "bodyKey": "content.cards.repeat.body",
+      "altKey": "content.cards.repeat.alt",
+      "usesPlanDose": true
+    }
   ]
 }

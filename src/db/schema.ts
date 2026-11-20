@@ -16,6 +16,7 @@ export type SeatUsed = "yes" | "unavailable";
 export type SymptomChange = "better" | "same" | "worse" | "unsure";
 export type CheckinOutcome = "continue" | "refer" | "refer_review";
 export type SessionId = 1 | 2 | 3;
+export type TrackerSource = "app" | "paper" | "both";
 
 export type SettingKey = "demoDashboardEnabled";
 export interface SettingRecord {
@@ -99,7 +100,12 @@ export interface CheckinRecord {
   participantCode: string;
   createdAt: number;
   weekNumber: number;
+  /** Total paper-tracker days reported at this check-in (null if the paper tracker was not used). */
   daysPractisedReported: number | null;
+  /** Which tracker she used for this check-in. */
+  trackerSource: TrackerSource;
+  /** Paper tracker, per plan week: days she ticked all 3 sessions (0–7). Null if not used. */
+  paperDaysByWeek: { week: number; days: number }[] | null;
   symptomChange: SymptomChange;
   warningSigns: string[];
   warningNone: boolean;
@@ -177,6 +183,8 @@ export const SCHEMA: { [K in TableName]: TableSpec<K> } = {
       "createdAt",
       "weekNumber",
       "daysPractisedReported",
+      "trackerSource",
+      "paperDaysByWeek",
       "symptomChange",
       "warningSigns",
       "warningNone",

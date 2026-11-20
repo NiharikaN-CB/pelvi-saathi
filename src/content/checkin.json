@@ -1,47 +1,129 @@
 {
-  "contentVersion": "0.1.0",
+  "contentVersion": "0.2.0",
   "reviewStatus": "draft",
   "source": "Provisional fields and escalation rules (SPEC §6.12); pending protocol approval.",
   "items": {
-    "daysPractised": { "labelKey": "content.checkin.daysPractised.label", "min": 0, "max": 7, "per": "week" },
+    "daysPractised": {
+      "labelKey": "content.checkin.daysPractised.label",
+      "min": 0,
+      "max": 7,
+      "per": "week",
+      "sessionsPerReportedDay": 3,
+      "note": "Each reported day counts as 3 sessions. Per week, adherence uses the higher of app ticks and paper days, never the sum."
+    },
     "symptomChange": {
       "questionKey": "content.checkin.symptoms.question",
       "required": true,
       "options": [
-        { "id": "better", "labelKey": "content.checkin.symptoms.better" },
-        { "id": "same", "labelKey": "content.checkin.symptoms.same" },
-        { "id": "worse", "labelKey": "content.checkin.symptoms.worse" },
-        { "id": "unsure", "labelKey": "content.checkin.symptoms.unsure" }
+        {
+          "id": "better",
+          "labelKey": "content.checkin.symptoms.better"
+        },
+        {
+          "id": "same",
+          "labelKey": "content.checkin.symptoms.same"
+        },
+        {
+          "id": "worse",
+          "labelKey": "content.checkin.symptoms.worse"
+        },
+        {
+          "id": "unsure",
+          "labelKey": "content.checkin.symptoms.unsure"
+        }
       ]
     },
     "notes": {
       "questionKey": "content.checkin.notes.question",
       "required": false,
       "options": [
-        { "id": "discomfort", "labelKey": "content.checkin.notes.discomfort" },
-        { "id": "symptoms_worse", "labelKey": "content.checkin.notes.symptomsWorse" },
-        { "id": "seat_problem", "labelKey": "content.checkin.notes.seatProblem" },
-        { "id": "other_concern", "labelKey": "content.checkin.notes.otherConcern" }
+        {
+          "id": "discomfort",
+          "labelKey": "content.checkin.notes.discomfort"
+        },
+        {
+          "id": "symptoms_worse",
+          "labelKey": "content.checkin.notes.symptomsWorse"
+        },
+        {
+          "id": "seat_problem",
+          "labelKey": "content.checkin.notes.seatProblem"
+        },
+        {
+          "id": "other_concern",
+          "labelKey": "content.checkin.notes.otherConcern"
+        }
       ]
     },
     "noChangeReferralWeek": null,
     "safetyInvariant": "Any new warning sign returns refer and sets the participant to referred. Enforced in code as well as by the rules below.",
     "evaluation": "first-match",
     "rules": [
-      { "id": "warning-sign", "when": { "anyWarningSign": true }, "outcome": "refer", "setStatus": "referred", "reasonKey": "content.warningSigns.referral" },
-      { "id": "worse", "when": { "symptomChange": "worse" }, "outcome": "refer", "setStatus": "referred", "reasonKey": "content.checkin.outcomes.refer.worse" },
-      { "id": "no-change", "when": { "symptomChange": "same", "weekAtLeast": "noChangeReferralWeek" }, "outcome": "refer_review", "setStatus": "referred", "reasonKey": "content.checkin.outcomes.referReview.body", "whenThresholdUnset": "recommend-with-worker-confirmation" }
+      {
+        "id": "warning-sign",
+        "when": {
+          "anyWarningSign": true
+        },
+        "outcome": "refer",
+        "setStatus": "referred",
+        "reasonKey": "content.warningSigns.referral"
+      },
+      {
+        "id": "worse",
+        "when": {
+          "symptomChange": "worse"
+        },
+        "outcome": "refer",
+        "setStatus": "referred",
+        "reasonKey": "content.checkin.outcomes.refer.worse"
+      },
+      {
+        "id": "no-change",
+        "when": {
+          "symptomChange": "same",
+          "weekAtLeast": "noChangeReferralWeek"
+        },
+        "outcome": "refer_review",
+        "setStatus": "referred",
+        "reasonKey": "content.checkin.outcomes.referReview.body",
+        "whenThresholdUnset": "recommend-with-worker-confirmation"
+      }
     ],
-    "default": { "outcome": "continue", "setStatus": null, "reasonKey": "content.checkin.outcomes.continue.body" },
+    "default": {
+      "outcome": "continue",
+      "setStatus": null,
+      "reasonKey": "content.checkin.outcomes.continue.body"
+    },
     "outcomes": {
-      "continue": { "titleKey": "content.checkin.outcomes.continue.title" },
-      "refer": { "titleKey": "content.checkin.outcomes.refer.title" },
+      "continue": {
+        "titleKey": "content.checkin.outcomes.continue.title"
+      },
+      "refer": {
+        "titleKey": "content.checkin.outcomes.refer.title"
+      },
       "refer_review": {
         "titleKey": "content.checkin.outcomes.referReview.title",
         "recommendKey": "content.checkin.outcomes.referReview.recommend",
         "confirmKey": "content.checkin.outcomes.referReview.confirm",
         "declineKey": "content.checkin.outcomes.referReview.decline"
       }
+    },
+    "trackerSource": {
+      "questionKey": "checkinPage.sourceQuestion",
+      "options": [
+        {
+          "id": "app",
+          "labelKey": "checkinPage.source.app"
+        },
+        {
+          "id": "paper",
+          "labelKey": "checkinPage.source.paper"
+        },
+        {
+          "id": "both",
+          "labelKey": "checkinPage.source.both"
+        }
+      ]
     }
   }
 }

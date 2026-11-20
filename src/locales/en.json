@@ -277,7 +277,7 @@
     },
     "checkin": {
       "daysPractised": {
-        "label": "Days practised since last check-in"
+        "label": "Days she ticked all 3 sessions"
       },
       "symptoms": {
         "question": "Since starting, are her symptoms:",
@@ -329,12 +329,12 @@
       },
       "completed": {
         "label": "Completed 12 weeks",
-        "definition": "Count of participants whose plan has reached day 84 and whose tracker adherence is at least the provisional threshold of {{percent}}%.",
+        "definition": "Count of participants whose plan has reached day 84 and whose tracker adherence (app and paper tracker) is at least the provisional threshold of {{percent}}%.",
         "caveat": "Minimum completion threshold to be defined by the pilot owner."
       },
       "adherence": {
         "label": "Tracker adherence",
-        "definition": "Ticked sessions divided by expected sessions (3 for each day since the plan started, up to 84 days), across active and completed participants.",
+        "definition": "Counted sessions divided by expected sessions (3 for each day since the plan started, up to 84 days), across active and completed participants. For each week, the higher of the app-tracker ticks and the paper-tracker days reported at check-in is counted (each reported day = 3 sessions), never both added together.",
         "caveat": "Self-reported."
       }
     },
@@ -502,14 +502,16 @@
         "participantCode": "Participant code",
         "createdAt": "When the check-in happened",
         "weekNumber": "Week of the plan",
-        "daysPractisedReported": "Days practised, as reported from the paper tracker",
+        "daysPractisedReported": "Total paper-tracker days reported at this check-in",
         "symptomChange": "Better, about the same, worse or not sure",
         "warningSigns": "Warning signs ticked at the check-in, if any",
         "warningNone": "Whether \"None of these signs\" was ticked",
         "notes": "Items ticked from the fixed \"Anything to note?\" list",
         "outcome": "Continue, refer or refer for review",
         "appVersion": "App version used (for audit)",
-        "contentVersion": "Content version used (for audit)"
+        "contentVersion": "Content version used (for audit)",
+        "trackerSource": "Which tracker she used: app, paper or both",
+        "paperDaysByWeek": "Paper tracker, per plan week: days she ticked all 3 sessions"
       }
     },
     "browserStorage": {
@@ -711,7 +713,9 @@
     "beforeStart": "The plan starts on {{date}}.",
     "sessionAria": "{{session}}, {{date}}",
     "startCheckin": "Start check-in for this participant",
-    "readOnly": "This tracker can no longer be changed."
+    "readOnly": "This tracker can no longer be changed.",
+    "paperReported": "Paper tracker: {{days}} days with all 3 sessions reported for this week.",
+    "counted": "Counted this week: {{done}} of {{total}} sessions (the higher of app and paper)"
   },
   "checkinPage": {
     "lead": "Follow up with a woman on her 12-week plan.",
@@ -730,11 +734,12 @@
     "sourceQuestion": "Which tracker did she use?",
     "source": {
       "app": "App tracker",
-      "paper": "Paper tracker"
+      "paper": "Paper tracker",
+      "both": "Both"
     },
     "sourceRequired": "Please choose the tracker she used.",
-    "paperHelp": "For each week, count the days she practised. It is fine if some days were missed.",
-    "daysForWeek": "Week {{n}}: days practised",
+    "paperHelp": "For each week, count the days on her paper tracker where all 3 sessions are ticked. It is fine if some days were missed. Each day counts as 3 sessions.",
+    "daysForWeek": "Week {{n}}: days she ticked all 3 sessions",
     "decrease": "Fewer days in week {{n}}",
     "increase": "More days in week {{n}}",
     "appSummary": "{{done}} of {{expected}} sessions ticked so far.",

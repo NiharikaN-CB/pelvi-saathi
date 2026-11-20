@@ -54,20 +54,106 @@ export function countedTicks(
   );
 }
 
+/**
+ * Paper-tracker reports from check-ins: for each plan week, the number of days
+ * she ticked all 3 sessions. When a week was reported more than once, the
+ * latest report wins.
+ */
+export type PaperReports = ReadonlyMap<number, number>;
+
+export function latestPaperReports(
+  checkins: readonly {
+    createdAt: number;
+    paperDaysByWeek: readonly { week: number; days: number }[] | null;
+  }[],
+): Map<number, number> {
+  const latest = new Map<number, { at: number; days: number }>();
+  for (const c of checkins) {
+    for (const r of c.paperDaysByWeek ?? []) {
+      const prev = latest.get(r.week);
+      if (!prev || c.createdAt >= prev.at) latest.set(r.week, { at: c.createdAt, days: r.days });
+    }
+  }
+  return new Map([...latest].map(([week, v]) => [week, v.days]));
+}
+
+export type WeekSource = "app" | "paper" | "both" | "none";
+
+export type WeekProgress = {
+  week: number;
+  /** Days of this week that have begun (0–7). */
+  elapsedDays: number;
+  expected: number;
+  appSessions: number;
+  paperSessions: number;
+  /** max(app, paper): the two trackers are never added together. */
+  counted: number;
+  source: WeekSource;
+};
+
+/** Days of plan week `week` that have begun by `today` (0–7). */
+export function elapsedDaysInWeek(
+  startDate: string,
+  today: string,
+  week: number,
+  cfg: PlanConfig,
+): number {
+  const before = (week - 1) * 7;
+  return Math.max(0, Math.min(7, elapsedDays(startDate, today, cfg) - before));
+}
+
+/**
+ * Per-week progress for weeks that have begun. Each paper-reported day counts
+ * as `sessionsPerDay` sessions, capped at the days elapsed in that week.
+ */
+export function weeklyProgress(
+  ticks: readonly Tick[],
+  paper: PaperReports,
+  startDate: string,
+  today: string,
+  cfg: PlanConfig,
+): WeekProgress[] {
+  const counted = countedTicks(ticks, startDate, today, cfg);
+  const weeks = elapsedDays(startDate, today, cfg) === 0 ? 0 : currentWeek(startDate, today, cfg);
+  return Array.from({ length: weeks }, (_, i) => {
+    const week = i + 1;
+    const days = elapsedDaysInWeek(startDate, today, week, cfg);
+    const dates = new Set(weekDates(startDate, week));
+    const appSessions = counted.filter((t) => dates.has(t.date)).length;
+    const reported = paper.get(week);
+    const paperSessions = Math.min(days, Math.max(0, reported ?? 0)) * cfg.sessionsPerDay;
+    const hasApp = appSessions > 0;
+    const hasPaper = reported !== undefined;
+    return {
+      week,
+      elapsedDays: days,
+      expected: days * cfg.sessionsPerDay,
+      appSessions,
+      paperSessions,
+      counted: Math.max(appSessions, paperSessions),
+      source: hasApp && hasPaper ? "both" : hasApp ? "app" : hasPaper ? "paper" : "none",
+    };
+  });
+}
+
 export type Adherence = { ticked: number; expected: number; ratio: number };
 
 /**
- * Tracker adherence (metrics.json): ticked sessions ÷ expected sessions, where
- * expected = sessionsPerDay × elapsed days (max 84). Self-reported.
+ * Tracker adherence (metrics.json): counted sessions ÷ expected sessions,
+ * where expected = sessionsPerDay × elapsed days (max 84) and, for each week,
+ * counted = max(app-tracker ticks, paper-reported days × sessionsPerDay).
+ * Self-reported.
  */
 export function adherence(
   ticks: readonly Tick[],
   startDate: string,
   today: string,
   cfg: PlanConfig,
+  paper: PaperReports = new Map(),
 ): Adherence {
-  const expected = elapsedDays(startDate, today, cfg) * cfg.sessionsPerDay;
-  const ticked = countedTicks(ticks, startDate, today, cfg).length;
+  const weeks = weeklyProgress(ticks, paper, startDate, today, cfg);
+  const expected = weeks.reduce((s, w) => s + w.expected, 0);
+  const ticked = weeks.reduce((s, w) => s + w.counted, 0);
   return { ticked, expected, ratio: expected === 0 ? 0 : ticked / expected };
 }
 
@@ -98,12 +184,20 @@ export function consecutiveMissedDays(
   return missed;
 }
 
+/**
+ * The "It's okay to miss a day" banner: 2+ consecutive days without app ticks.
+ * Not shown while she is recording on paper (a paper report exists for this
+ * week or last week), because missed app ticks then say nothing.
+ */
 export function showMissedDaysBanner(
   ticks: readonly Tick[],
   startDate: string,
   today: string,
   cfg: PlanConfig,
+  paper: PaperReports = new Map(),
 ): boolean {
+  const week = currentWeek(startDate, today, cfg);
+  if (paper.has(week) || paper.has(week - 1)) return false;
   return consecutiveMissedDays(ticks, startDate, today, cfg) >= cfg.missedDaysBannerAfter;
 }
 
@@ -113,17 +207,18 @@ export function planReachedEnd(startDate: string, today: string, cfg: PlanConfig
 }
 
 /**
- * Completion rule (§9.3, provisional): plan reached day 84 AND adherence ≥
- * completionThreshold (0.8 by default, from plan.json).
+ * Completion rule (§9.3, provisional): plan reached day 84 AND adherence
+ * (app and paper, per-week max) ≥ completionThreshold (0.8, from plan.json).
  */
 export function meetsCompletionRule(
   ticks: readonly Tick[],
   startDate: string,
   today: string,
   cfg: PlanConfig,
+  paper: PaperReports = new Map(),
 ): boolean {
   return (
     planReachedEnd(startDate, today, cfg) &&
-    adherence(ticks, startDate, today, cfg).ratio >= cfg.completionThreshold
+    adherence(ticks, startDate, today, cfg, paper).ratio >= cfg.completionThreshold
   );
 }

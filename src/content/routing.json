@@ -8,14 +8,39 @@
     "rules": [
       { "id": "warning-sign", "when": { "anyWarningSign": true }, "outcome": "refer" },
       { "id": "q1-yes", "when": { "anyWarningSign": false, "q1": "yes" }, "outcome": "proceed" },
-      { "id": "q1-no-q2-yes", "when": { "anyWarningSign": false, "q1": "no", "q2": "yes" }, "outcome": "assess", "guidanceKey": "content.routing.guidance.urge" },
-      { "id": "q1-no-q2-no", "when": { "anyWarningSign": false, "q1": "no", "q2": "no" }, "outcome": "assess", "guidanceKey": "content.routing.guidance.noLeakage" }
+      {
+        "id": "q1-no-q2-yes",
+        "when": { "anyWarningSign": false, "q1": "no", "q2": "yes" },
+        "outcome": "assess",
+        "guidanceKey": "content.routing.guidance.urge"
+      },
+      {
+        "id": "q1-no-q2-no",
+        "when": { "anyWarningSign": false, "q1": "no", "q2": "no" },
+        "outcome": "assess",
+        "guidanceKey": "content.routing.guidance.noLeakage"
+      }
     ],
     "default": { "outcome": "assess", "guidanceKey": "content.routing.guidance.noLeakage" },
     "outcomes": {
-      "refer": { "titleKey": "content.routing.refer.title", "bodyKey": "content.warningSigns.referral", "actionKey": "content.routing.refer.action", "to": "/visit/refer" },
-      "proceed": { "titleKey": "content.routing.proceed.title", "bodyKey": "content.routing.proceed.body", "actionKey": "content.routing.proceed.action", "to": "/visit/seat" },
-      "assess": { "titleKey": "content.routing.assess.title", "bodyKey": "content.routing.assess.body", "actionKey": "content.routing.assess.action", "to": "/visit/assess" }
+      "refer": {
+        "titleKey": "content.routing.refer.title",
+        "bodyKey": "content.warningSigns.referral",
+        "actionKey": "content.routing.refer.action",
+        "to": "/visit/refer"
+      },
+      "proceed": {
+        "titleKey": "content.routing.proceed.title",
+        "bodyKey": "content.routing.proceed.body",
+        "actionKey": "content.routing.proceed.action",
+        "to": "/visit/seat"
+      },
+      "assess": {
+        "titleKey": "content.routing.assess.title",
+        "bodyKey": "content.routing.assess.body",
+        "actionKey": "content.routing.assess.action",
+        "to": "/visit/assess"
+      }
     }
   }
 }

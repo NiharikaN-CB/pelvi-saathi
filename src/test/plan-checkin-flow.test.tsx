@@ -219,6 +219,7 @@ describe("journey 5: follow-up check-in", () => {
     await click(await screen.findByRole("button", { name: en.common.continue }));
     await click(await screen.findByRole("radio", { name: en.checkinPage.source.paper }));
     expect(screen.getByText(en.checkinPage.paperHelp)).toBeInTheDocument();
+    expect(screen.getByText("Week 1: days she ticked all 3 sessions")).toBeInTheDocument();
     const plus = screen.getByRole("button", { name: "More days in week 1" });
     for (let i = 0; i < 9; i++) await click(plus); // capped at 7
     expect(screen.getByTestId("days-1-value")).toHaveTextContent("7");
@@ -238,9 +239,92 @@ describe("journey 5: follow-up check-in", () => {
     await waitFor(async () => expect(await db().checkins.count()).toBe(1));
     expect((await db().checkins.toArray())[0]).toMatchObject({
       daysPractisedReported: 8,
+      trackerSource: "paper",
+      paperDaysByWeek: [
+        { week: 1, days: 7 },
+        { week: 2, days: 1 },
+      ],
       notes: ["seat_problem"],
       symptomChange: "unsure",
       outcome: "continue",
     });
+  });
+
+  it("paper reports count toward adherence (max of app and paper per week) and completion", async () => {
+    // Day 85 of the plan; weeks 1–11 already reported on paper at earlier check-ins.
+    await seed("PS-9999", 84);
+    await db().checkins.put({
+      id: "earlier",
+      participantCode: "PS-9999",
+      createdAt: 1,
+      weekNumber: 11,
+      daysPractisedReported: 77,
+      trackerSource: "paper",
+      paperDaysByWeek: Array.from({ length: 11 }, (_, i) => ({ week: i + 1, days: 7 })),
+      symptomChange: "better",
+      warningSigns: [],
+      warningNone: true,
+      notes: [],
+      outcome: "continue",
+      appVersion: "x",
+      contentVersion: "x",
+    });
+    await renderApp("/check-in");
+    await pick("PS-9999");
+    // Summary adherence already counts the paper weeks: 231 of 252.
+    expect(await screen.findByText("92%")).toBeInTheDocument();
+    await click(screen.getByRole("button", { name: en.common.continue }));
+    await click(await screen.findByRole("radio", { name: en.checkinPage.source.both }));
+    // The last reported week is offered again, pre-filled; week 12 is new.
+    expect(screen.getByTestId("days-11-value")).toHaveTextContent("7");
+    for (let i = 0; i < 7; i++)
+      await click(screen.getByRole("button", { name: "More days in week 12" }));
+    await click(screen.getByRole("button", { name: en.common.continue }));
+    await click(screen.getByLabelText(en.content.warningSigns.none));
+    await click(screen.getByRole("radio", { name: en.content.checkin.symptoms.better }));
+    await click(screen.getByRole("button", { name: en.checkinPage.seeOutcome }));
+    await click(await screen.findByRole("button", { name: en.checkinPage.save }));
+    await waitFor(async () =>
+      expect((await db().participants.get("PS-9999"))?.status).toBe("completed"),
+    );
+    expect(screen.getByText(en.checkinPage.completedNote)).toBeInTheDocument();
+    const latest = (await db().checkins.toArray()).find((c) => c.id !== "earlier");
+    expect(latest).toMatchObject({
+      trackerSource: "both",
+      paperDaysByWeek: [
+        { week: 11, days: 7 },
+        { week: 12, days: 7 },
+      ],
+    });
+  });
+
+  it("the tracker shows the paper report and the counted sessions for the week", async () => {
+    await seed("PS-8888", 2);
+    await setTick("PS-8888", todayLocal(), 1, true);
+    await db().checkins.put({
+      id: "c",
+      participantCode: "PS-8888",
+      createdAt: 1,
+      weekNumber: 1,
+      daysPractisedReported: 2,
+      trackerSource: "both",
+      paperDaysByWeek: [{ week: 1, days: 2 }],
+      symptomChange: "better",
+      warningSigns: [],
+      warningNone: true,
+      notes: [],
+      outcome: "continue",
+      appVersion: "x",
+      contentVersion: "x",
+    });
+    await renderApp("/plan");
+    await pick("PS-8888");
+    const note = await screen.findByTestId("week-paper");
+    expect(note).toHaveTextContent(
+      "Paper tracker: 2 days with all 3 sessions reported for this week.",
+    );
+    expect(note).toHaveTextContent("Counted this week: 6 of 9 sessions");
+    // Overall: max(1 app, 6 paper) = 6 of 252.
+    expect(screen.getByTestId("overall-progress")).toHaveTextContent("6 of 252 sessions");
   });
 });

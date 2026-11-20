@@ -9,8 +9,26 @@
   "redFlagKey": "content.warningSigns.redFlag",
   "urgencyLevels": {},
   "items": [
-    { "id": "bulge", "icon": "circle-dot", "urgency": null, "labelKey": "content.warningSigns.bulge.label", "reportedKey": "content.warningSigns.bulge.reported" },
-    { "id": "pain", "icon": "zap", "urgency": null, "labelKey": "content.warningSigns.pain.label", "reportedKey": "content.warningSigns.pain.reported" },
-    { "id": "blood", "icon": "droplet", "urgency": null, "labelKey": "content.warningSigns.blood.label", "reportedKey": "content.warningSigns.blood.reported" }
+    {
+      "id": "bulge",
+      "icon": "circle-dot",
+      "urgency": null,
+      "labelKey": "content.warningSigns.bulge.label",
+      "reportedKey": "content.warningSigns.bulge.reported"
+    },
+    {
+      "id": "pain",
+      "icon": "zap",
+      "urgency": null,
+      "labelKey": "content.warningSigns.pain.label",
+      "reportedKey": "content.warningSigns.pain.reported"
+    },
+    {
+      "id": "blood",
+      "icon": "droplet",
+      "urgency": null,
+      "labelKey": "content.warningSigns.blood.label",
+      "reportedKey": "content.warningSigns.blood.reported"
+    }
   ]
 }

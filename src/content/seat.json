@@ -6,7 +6,10 @@
   "simulationKey": "content.seat.simulation",
   "states": {
     "lift": { "buttonKey": "content.seat.lift.button", "captionKey": "content.seat.lift.caption" },
-    "bearDown": { "buttonKey": "content.seat.bearDown.button", "captionKey": "content.seat.bearDown.caption" }
+    "bearDown": {
+      "buttonKey": "content.seat.bearDown.button",
+      "captionKey": "content.seat.bearDown.caption"
+    }
   },
   "items": [
     {
@@ -26,13 +29,21 @@
     {
       "id": "positioning",
       "titleKey": "content.seat.positioning.title",
-      "listKeys": ["content.seat.positioning.p1", "content.seat.positioning.p2", "content.seat.positioning.p3"],
+      "listKeys": [
+        "content.seat.positioning.p1",
+        "content.seat.positioning.p2",
+        "content.seat.positioning.p3"
+      ],
       "noteKeys": []
     },
     {
       "id": "hygiene",
       "titleKey": "content.seat.hygiene.title",
-      "listKeys": ["content.seat.hygiene.cover", "content.seat.hygiene.clean", "content.seat.hygiene.record"],
+      "listKeys": [
+        "content.seat.hygiene.cover",
+        "content.seat.hygiene.clean",
+        "content.seat.hygiene.record"
+      ],
       "noteKeys": [],
       "visitField": { "id": "coverCleaned", "labelKey": "content.seat.hygiene.coverCleaned" }
     },

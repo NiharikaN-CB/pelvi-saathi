@@ -11,6 +11,8 @@ import {
   showMissedDaysBanner,
   totalSessions,
   weekDates,
+  weeklyProgress,
+  latestPaperReports,
   type Tick,
 } from "@/logic/plan";
 import {
@@ -200,5 +202,79 @@ describe("check-in escalation (SPEC §6.12, FR-PLAN-03/-05)", () => {
       CHECKIN_TABLE,
     );
     expect(applyCompletion(refer, true).setStatus).toBe("referred");
+  });
+});
+
+describe("paper tracker counts toward adherence and completion", () => {
+  it("each reported day = 3 sessions; per week the higher of app and paper counts, never the sum", () => {
+    const app: Tick[] = [
+      { date: day(0), session: 1 },
+      { date: day(1), session: 1 },
+      { date: day(1), session: 2 },
+    ]; // week 1: 3 app sessions
+    const paper = new Map([[1, 2]]); // week 1: 2 days × 3 = 6 sessions
+    const weeks = weeklyProgress(app, paper, START, day(6), PLAN_CONFIG);
+    expect(weeks[0]).toMatchObject({
+      week: 1,
+      appSessions: 3,
+      paperSessions: 6,
+      counted: 6,
+      source: "both",
+      expected: 21,
+    });
+    expect(adherence(app, START, day(6), PLAN_CONFIG, paper)).toEqual({
+      ticked: 6,
+      expected: 21,
+      ratio: 6 / 21,
+    });
+
+    const morePaper = new Map([[1, 0]]);
+    expect(weeklyProgress(app, morePaper, START, day(6), PLAN_CONFIG)[0]).toMatchObject({
+      counted: 3,
+      source: "both",
+    });
+    expect(weeklyProgress(app, new Map(), START, day(6), PLAN_CONFIG)[0]?.source).toBe("app");
+    expect(weeklyProgress([], paper, START, day(6), PLAN_CONFIG)[0]?.source).toBe("paper");
+    expect(weeklyProgress([], new Map(), START, day(6), PLAN_CONFIG)[0]?.source).toBe("none");
+  });
+
+  it("paper days are capped at the days that have begun in that week", () => {
+    const weeks = weeklyProgress([], new Map([[2, 7]]), START, day(9), PLAN_CONFIG); // week 2: 3 days elapsed
+    expect(weeks).toHaveLength(2);
+    expect(weeks[1]).toMatchObject({ elapsedDays: 3, paperSessions: 9, counted: 9, expected: 9 });
+  });
+
+  it("the latest report for a week wins", () => {
+    const reports = latestPaperReports([
+      {
+        createdAt: 1,
+        paperDaysByWeek: [
+          { week: 1, days: 3 },
+          { week: 2, days: 1 },
+        ],
+      },
+      { createdAt: 2, paperDaysByWeek: [{ week: 2, days: 6 }] },
+      { createdAt: 3, paperDaysByWeek: null },
+    ]);
+    expect([...reports]).toEqual([
+      [1, 3],
+      [2, 6],
+    ]);
+  });
+
+  it("a paper-only participant can complete the 12 weeks", () => {
+    const allWeeks = new Map(Array.from({ length: 12 }, (_, i) => [i + 1, 7] as [number, number]));
+    expect(meetsCompletionRule([], START, day(83), PLAN_CONFIG, allWeeks)).toBe(true);
+    const tenWeeks = new Map(Array.from({ length: 10 }, (_, i) => [i + 1, 7] as [number, number]));
+    expect(meetsCompletionRule([], START, day(83), PLAN_CONFIG, tenWeeks)).toBe(true); // 210/252 ≥ 0.8
+    const nineWeeks = new Map(Array.from({ length: 9 }, (_, i) => [i + 1, 7] as [number, number]));
+    expect(meetsCompletionRule([], START, day(83), PLAN_CONFIG, nineWeeks)).toBe(false); // 189/252 < 0.8
+  });
+
+  it("no missed-days banner while she records on paper", () => {
+    expect(showMissedDaysBanner([], START, day(10), PLAN_CONFIG)).toBe(true);
+    expect(showMissedDaysBanner([], START, day(10), PLAN_CONFIG, new Map([[2, 3]]))).toBe(false);
+    expect(showMissedDaysBanner([], START, day(10), PLAN_CONFIG, new Map([[1, 3]]))).toBe(false);
+    expect(showMissedDaysBanner([], START, day(30), PLAN_CONFIG, new Map([[1, 3]]))).toBe(true);
   });
 });

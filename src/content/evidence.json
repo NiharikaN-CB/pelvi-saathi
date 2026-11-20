@@ -8,15 +8,31 @@
       "eyebrowKey": "content.evidence.problem.eyebrow",
       "titleKey": "content.evidence.problem.title",
       "facts": [
-        { "id": "lucknow", "value": "21.8%", "textKey": "content.evidence.problem.lucknow.text", "noteKey": "content.evidence.problem.lucknow.note", "ref": "singh2013" },
-        { "id": "chandigarh", "value": "~20%", "textKey": "content.evidence.problem.chandigarh.text", "ref": "singh2008" }
+        {
+          "id": "lucknow",
+          "value": "21.8%",
+          "textKey": "content.evidence.problem.lucknow.text",
+          "noteKey": "content.evidence.problem.lucknow.note",
+          "ref": "singh2013"
+        },
+        {
+          "id": "chandigarh",
+          "value": "~20%",
+          "textKey": "content.evidence.problem.chandigarh.text",
+          "ref": "singh2008"
+        }
       ]
     },
     "missingLink": {
       "eyebrowKey": "content.evidence.missingLink.eyebrow",
       "titleKey": "content.evidence.missingLink.title",
       "facts": [
-        { "id": "bump", "value": "49%", "textKey": "content.evidence.missingLink.bump.text", "ref": "bump1991" }
+        {
+          "id": "bump",
+          "value": "49%",
+          "textKey": "content.evidence.missingLink.bump.text",
+          "ref": "bump1991"
+        }
       ]
     },
     "guideline": {
@@ -56,10 +72,26 @@
       "eyebrowKey": "content.evidence.validation.eyebrow",
       "titleKey": "content.evidence.validation.title",
       "cards": [
-        { "id": "bench", "titleKey": "content.evidence.validation.bench.title", "bodyKey": "content.evidence.validation.bench.body" },
-        { "id": "review", "titleKey": "content.evidence.validation.review.title", "bodyKey": "content.evidence.validation.review.body" },
-        { "id": "comparison", "titleKey": "content.evidence.validation.comparison.title", "bodyKey": "content.evidence.validation.comparison.body" },
-        { "id": "pilot", "titleKey": "content.evidence.validation.pilot.title", "bodyKey": "content.evidence.validation.pilot.body" }
+        {
+          "id": "bench",
+          "titleKey": "content.evidence.validation.bench.title",
+          "bodyKey": "content.evidence.validation.bench.body"
+        },
+        {
+          "id": "review",
+          "titleKey": "content.evidence.validation.review.title",
+          "bodyKey": "content.evidence.validation.review.body"
+        },
+        {
+          "id": "comparison",
+          "titleKey": "content.evidence.validation.comparison.title",
+          "bodyKey": "content.evidence.validation.comparison.body"
+        },
+        {
+          "id": "pilot",
+          "titleKey": "content.evidence.validation.pilot.title",
+          "bodyKey": "content.evidence.validation.pilot.body"
+        }
       ],
       "hypothesisKey": "content.evidence.validation.hypothesis"
     },
@@ -67,15 +99,27 @@
     "referencesNote": "Bibliographic citations are reproduced as published and are not translated.",
     "references": [
       { "id": "singh2013", "citation": "Singh U, et al. Indian Journal of Urology, 2013." },
-      { "id": "singh2008", "citation": "Singh A, Jain V, Kumari S. Indian Journal of Medical Sciences, 2008." },
-      { "id": "mandge", "citation": "Mandge and Dehmubed. International Journal of Community Medicine and Public Health." },
+      {
+        "id": "singh2008",
+        "citation": "Singh A, Jain V, Kumari S. Indian Journal of Medical Sciences, 2008."
+      },
+      {
+        "id": "mandge",
+        "citation": "Mandge and Dehmubed. International Journal of Community Medicine and Public Health."
+      },
       { "id": "garg2024", "citation": "Garg et al. BMC Urology, 2024." },
       { "id": "dumoulin2018", "citation": "Dumoulin C, et al. Cochrane Review, 2018." },
       { "id": "nice2019", "citation": "NICE guideline NG123, 2019." },
-      { "id": "bump1991", "citation": "Bump RC, et al. American Journal of Obstetrics and Gynecology, 1991." },
+      {
+        "id": "bump1991",
+        "citation": "Bump RC, et al. American Journal of Obstetrics and Gynecology, 1991."
+      },
       { "id": "brown2006", "citation": "Brown et al. Annals of Internal Medicine, 2006." },
       { "id": "avery2004", "citation": "Avery et al. Neurourology and Urodynamics, 2004." },
-      { "id": "mohfw2024", "citation": "MoHFW. Home Based Newborn Care progress reporting, FY 2023–24." }
+      {
+        "id": "mohfw2024",
+        "citation": "MoHFW. Home Based Newborn Care progress reporting, FY 2023–24."
+      }
     ]
   }
 }

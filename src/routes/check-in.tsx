@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "@/db";
 import { toast } from "sonner";
 import {
   AlertTriangle,
@@ -24,12 +25,11 @@ import { WarningSignChecklist } from "@/components/visit/WarningSignChecklist";
 import { checkin, warningSigns } from "@/content";
 import { CHECKIN_TABLE, PLAN_CONFIG } from "@/content/tables";
 import {
-  db,
-  getTicks,
   saveCheckin,
   type CheckinRecord,
   type ParticipantRecord,
   type SymptomChange,
+  type TrackerSource,
 } from "@/db";
 import { useT } from "@/i18n";
 import { T } from "@/i18n/T";
@@ -43,7 +43,8 @@ import {
   resolveConfirmation,
   type CheckinDecision,
 } from "@/logic/checkin";
-import { adherence, currentWeek, meetsCompletionRule } from "@/logic/plan";
+import { adherence, currentWeek, elapsedDaysInWeek, meetsCompletionRule } from "@/logic/plan";
+import { useParticipantProgress } from "@/hooks/useParticipantProgress";
 import { warningStepAnswered, type WarningState } from "@/logic/routing";
 
 export const Route = createFileRoute("/check-in")({
@@ -115,7 +116,7 @@ function CheckInFlow({
   const today = todayLocal();
   const [checkinId] = useState(() => uuid());
   const [step, setStep] = useState<Step>("choose");
-  const [source, setSource] = useState<"app" | "paper" | null>(null);
+  const [source, setSource] = useState<TrackerSource | null>(null);
   const [warning, setWarning] = useState<WarningState>({ signs: [], none: null });
   const [symptom, setSymptom] = useState<SymptomChange | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
@@ -124,22 +125,30 @@ function CheckInFlow({
   const [saved, setSaved] = useState<CheckinRecord | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const ticks = useLiveQuery(() => getTicks(participant.code), [participant.code]);
-  const lastWeek = useLiveQuery(async () => {
-    const all = await db().checkins.where("participantCode").equals(participant.code).toArray();
-    return all.reduce((max, c) => Math.max(max, c.weekNumber), 0);
-  }, [participant.code]);
+  const progress = useParticipantProgress(participant.code);
+  const lastWeek = progress?.checkins.reduce((max, c) => Math.max(max, c.weekNumber), 0);
 
   const week = currentWeek(participant.planStartDate, today, PLAN_CONFIG);
+  // Weeks to report on paper: from the week of the last check-in (it may have
+  // had more days since) up to the current week. The newest report wins.
   const weeksToReport = useMemo(() => {
-    const from = Math.min(week, (lastWeek ?? 0) + 1);
+    const from = Math.max(1, Math.min(week, lastWeek || 1));
     return Array.from({ length: week - from + 1 }, (_, i) => from + i);
   }, [week, lastWeek]);
   const [paperDays, setPaperDays] = useState<Record<number, number>>({});
   const range = checkin.items.daysPractised;
+  const usesPaper = source === "paper" || source === "both";
 
-  if (ticks === undefined || lastWeek === undefined) return null;
-  const adh = adherence(ticks, participant.planStartDate, today, PLAN_CONFIG);
+  if (progress === undefined || lastWeek === undefined) return null;
+  const { ticks } = progress;
+  const start = participant.planStartDate;
+  // Paper reports as they will be after this check-in is saved.
+  const paperAfter = new Map(progress.paper);
+  if (usesPaper)
+    for (const w of weeksToReport) paperAfter.set(w, paperDays[w] ?? progress.paper.get(w) ?? 0);
+  const adh = adherence(ticks, start, today, PLAN_CONFIG, progress.paper);
+  const maxDays = (w: number) =>
+    Math.min(range.max, elapsedDaysInWeek(start, today, w, PLAN_CONFIG));
 
   const next = (to: Step, valid: boolean) => {
     if (!valid) {
@@ -155,7 +164,7 @@ function CheckInFlow({
     const valid = warningStepAnswered(warning) && symptom !== null;
     if (!valid) return next("safety", false);
     const raw = decideCheckin({ warning, symptomChange: symptom, weekNumber: week }, CHECKIN_TABLE);
-    const completed = meetsCompletionRule(ticks, participant.planStartDate, today, PLAN_CONFIG);
+    const completed = meetsCompletionRule(ticks, start, today, PLAN_CONFIG, paperAfter);
     setDecision(applyCompletion(raw, completed));
     next("outcome", true);
   };
@@ -170,10 +179,13 @@ function CheckInFlow({
           participantCode: participant.code,
           createdAt: Date.now(),
           weekNumber: week,
-          daysPractisedReported:
-            source === "paper"
-              ? weeksToReport.reduce((sum, w) => sum + (paperDays[w] ?? 0), 0)
-              : null,
+          daysPractisedReported: usesPaper
+            ? weeksToReport.reduce((sum, w) => sum + (paperAfter.get(w) ?? 0), 0)
+            : null,
+          trackerSource: source ?? "app",
+          paperDaysByWeek: usesPaper
+            ? weeksToReport.map((w) => ({ week: w, days: paperAfter.get(w) ?? 0 }))
+            : null,
           symptomChange: symptom,
           warningSigns: [...warning.signs],
           warningNone: warning.signs.length === 0 && warning.none === true,
@@ -260,27 +272,25 @@ function CheckInFlow({
             onChange={setSource}
             labelledBy="source-q"
             invalid={tried && source === null}
-            options={[
-              { value: "app", label: t("checkinPage.source.app") },
-              { value: "paper", label: t("checkinPage.source.paper") },
-            ]}
+            options={checkin.items.trackerSource.options.map((o) => ({
+              value: o.id as TrackerSource,
+              label: t(o.labelKey),
+            }))}
           />
           {tried && source === null && <FieldError>{t("checkinPage.sourceRequired")}</FieldError>}
-          {source === "app" && (
+          {(source === "app" || source === "both") && (
             <p className="rounded-card bg-leaf p-4 text-body font-bold text-leaf-ink">
               {t("checkinPage.appSummary", { done: adh.ticked, expected: adh.expected })}
             </p>
           )}
-          {source === "paper" && (
+          {usesPaper && (
             <div className="grid gap-2">
               <p className="text-body">{t("checkinPage.paperHelp")}</p>
               {weeksToReport.map((w) => {
-                const value = paperDays[w] ?? 0;
+                const max = maxDays(w);
+                const value = paperAfter.get(w) ?? 0;
                 const set = (v: number) =>
-                  setPaperDays((cur) => ({
-                    ...cur,
-                    [w]: Math.max(range.min, Math.min(range.max, v)),
-                  }));
+                  setPaperDays((cur) => ({ ...cur, [w]: Math.max(range.min, Math.min(max, v)) }));
                 return (
                   <div
                     key={w}
@@ -314,7 +324,7 @@ function CheckInFlow({
                         variant="outline"
                         size="icon"
                         aria-label={t("checkinPage.increase", { n: w })}
-                        disabled={value >= range.max}
+                        disabled={value >= max}
                         onClick={() => set(value + 1)}
                       >
                         <Plus aria-hidden="true" />
@@ -445,9 +455,10 @@ function CheckInFlow({
                     const declined = resolveConfirmation(decision, false, CHECKIN_TABLE);
                     const completed = meetsCompletionRule(
                       ticks,
-                      participant.planStartDate,
+                      start,
                       today,
                       PLAN_CONFIG,
+                      paperAfter,
                     );
                     setDecision(applyCompletion(declined, completed));
                   }}

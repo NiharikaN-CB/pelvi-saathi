@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useLiveQuery } from "dexie-react-hooks";
 import { Check, Heart, Lock, Moon, Sun, Sunrise, type LucideIcon } from "lucide-react";
 import { plan } from "@/content";
 import { PLAN_CONFIG } from "@/content/tables";
-import { getTicks, setTick, type ParticipantRecord, type SessionId } from "@/db";
+import { setTick, type ParticipantRecord, type SessionId } from "@/db";
+import { useParticipantProgress } from "@/hooks/useParticipantProgress";
 import { useT } from "@/i18n";
 import { T } from "@/i18n/T";
 import { todayLocal } from "@/lib/dates";
@@ -15,6 +15,7 @@ import {
   showMissedDaysBanner,
   totalSessions,
   weekDates,
+  weeklyProgress,
 } from "@/logic/plan";
 import { StatusChip } from "./ParticipantPicker";
 
@@ -37,15 +38,20 @@ export function TrackerView({ participant }: { participant: ParticipantRecord })
   const start = participant.planStartDate;
   const [week, setWeek] = useState(() => currentWeek(start, today, PLAN_CONFIG));
   const [popped, setPopped] = useState<string | null>(null);
-  const ticks = useLiveQuery(() => getTicks(participant.code), [participant.code]);
+  const progress = useParticipantProgress(participant.code);
   const readOnly = trackerReadOnly(participant.status);
 
-  if (ticks === undefined) return null;
+  if (progress === undefined) return null;
+  const { ticks, paper } = progress;
   const ticked = new Set(ticks.map((x) => `${x.date}|${x.session}`));
   const dates = weekDates(start, week);
   const weekDone = ticks.filter((x) => dates.includes(x.date)).length;
   const weekTotal = 7 * PLAN_CONFIG.sessionsPerDay;
-  const overall = adherence(ticks, start, today, PLAN_CONFIG);
+  const overall = adherence(ticks, start, today, PLAN_CONFIG, paper);
+  const weekInfo = weeklyProgress(ticks, paper, start, today, PLAN_CONFIG).find(
+    (w) => w.week === week,
+  );
+  const paperDays = paper.get(week);
   const total = totalSessions(PLAN_CONFIG);
   const maxWeek = currentWeek(start, today, PLAN_CONFIG);
 
@@ -84,7 +90,7 @@ export function TrackerView({ participant }: { participant: ParticipantRecord })
         </p>
       )}
 
-      {!readOnly && showMissedDaysBanner(ticks, start, today, PLAN_CONFIG) && (
+      {!readOnly && showMissedDaysBanner(ticks, start, today, PLAN_CONFIG, paper) && (
         <p
           className="flex items-center gap-2 rounded-card bg-blush p-3 text-body font-bold text-teal"
           role="status"
@@ -142,6 +148,15 @@ export function TrackerView({ participant }: { participant: ParticipantRecord })
             style={{ width: `${(weekDone / weekTotal) * 100}%` }}
           />
         </div>
+        {paperDays !== undefined && weekInfo && (
+          <div
+            className="mt-2 rounded-card bg-blush p-3 text-small text-teal"
+            data-testid="week-paper"
+          >
+            <p className="font-bold">{t("tracker.paperReported", { days: paperDays })}</p>
+            <p>{t("tracker.counted", { done: weekInfo.counted, total: weekInfo.expected })}</p>
+          </div>
+        )}
       </div>
 
       <ol className="grid gap-2">
