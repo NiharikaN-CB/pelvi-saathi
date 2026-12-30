@@ -1,6 +1,6 @@
-# PelviSathi implementation plan
+# PelviSaathi implementation plan
 
-Build the ASHA-facing PelviSathi app from the uploaded brief, keeping all participant records on-device and all provisional clinical guidance visibly marked for review.
+Build the ASHA-facing PelviSaathi app from the uploaded brief, keeping all participant records on-device and all provisional clinical guidance visibly marked for review.
 
 ## What will be built
 

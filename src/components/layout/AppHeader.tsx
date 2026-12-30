@@ -35,7 +35,7 @@ export function Wordmark() {
       style={{ fontFamily: '"EB Garamond", Georgia, serif' }}
     >
       <Starburst className="size-6 md:size-7" />
-      PelviSathi
+      PelviSaathi
     </Link>
   );
 }

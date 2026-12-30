@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 import { renderApp } from "./renderApp";
 import {
-  PelviSathiDB,
+  PelviSaathiDB,
   __setDbForTests,
   countRecords,
   db,
@@ -16,10 +16,10 @@ import { setLanguage } from "@/i18n";
 import { uuid } from "@/lib/ids";
 import en from "@/locales/en.json";
 
-let testDb: PelviSathiDB;
+let testDb: PelviSaathiDB;
 
 beforeEach(async () => {
-  testDb = new PelviSathiDB(`test-${uuid()}`);
+  testDb = new PelviSaathiDB(`test-${uuid()}`);
   await testDb.open();
   __setDbForTests(testDb);
 });

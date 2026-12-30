@@ -18,7 +18,7 @@
 @import "@fontsource/noto-sans-devanagari/devanagari-700.css";
 
 /*
- * PelviSathi design tokens (SPEC §2.1). Values are exact oklch conversions of the
+ * PelviSaathi design tokens (SPEC §2.1). Values are exact oklch conversions of the
  * spec hex colours (hex given in each comment). The shadcn semantic variables
  * (--background, --primary, ...) are mapped onto these tokens. There is no dark theme.
  */

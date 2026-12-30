@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-libra
 import { toast } from "sonner";
 
 import { renderApp } from "./renderApp";
-import { PelviSathiDB, __setDbForTests, db, setTick, type ParticipantRecord } from "@/db";
+import { PelviSaathiDB, __setDbForTests, db, setTick, type ParticipantRecord } from "@/db";
 import { setLanguage } from "@/i18n";
 import { uuid } from "@/lib/ids";
 import { addDays, todayLocal } from "@/lib/dates";
@@ -11,10 +11,10 @@ import { APP_VERSION } from "@/lib/version";
 import { CONTENT_VERSION } from "@/content";
 import en from "@/locales/en.json";
 
-let testDb: PelviSathiDB;
+let testDb: PelviSaathiDB;
 
 beforeEach(async () => {
-  testDb = new PelviSathiDB(`test-${uuid()}`);
+  testDb = new PelviSaathiDB(`test-${uuid()}`);
   await testDb.open();
   __setDbForTests(testDb);
 });

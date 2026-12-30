@@ -4,7 +4,7 @@ import { toast } from "sonner";
 
 import { renderApp } from "./renderApp";
 import {
-  PelviSathiDB,
+  PelviSaathiDB,
   __setDbForTests,
   createVisitDraft,
   db,
@@ -19,11 +19,11 @@ import { cards } from "@/content";
 import en from "@/locales/en.json";
 import hi from "@/locales/hi.json";
 
-let testDb: PelviSathiDB;
+let testDb: PelviSaathiDB;
 const print = vi.fn();
 
 beforeEach(async () => {
-  testDb = new PelviSathiDB(`test-${uuid()}`);
+  testDb = new PelviSaathiDB(`test-${uuid()}`);
   await testDb.open();
   __setDbForTests(testDb);
   print.mockClear();

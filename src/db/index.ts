@@ -31,7 +31,7 @@ import {
 
 export * from "./schema";
 
-export class PelviSathiDB extends Dexie {
+export class PelviSaathiDB extends Dexie {
   settings!: Table<{ key: SettingKey; value: boolean }, SettingKey>;
   drafts!: Table<DraftRecord, string>;
   participants!: Table<ParticipantRecord, string>;
@@ -45,16 +45,16 @@ export class PelviSathiDB extends Dexie {
   }
 }
 
-let instance: PelviSathiDB | null = null;
+let instance: PelviSaathiDB | null = null;
 
 /** The app database (created on first use). */
-export function db(): PelviSathiDB {
-  if (!instance) instance = new PelviSathiDB();
+export function db(): PelviSaathiDB {
+  if (!instance) instance = new PelviSaathiDB();
   return instance;
 }
 
 /** Test hook: replace the instance (e.g. with a fresh fake-indexeddb database). */
-export function __setDbForTests(next: PelviSathiDB | null) {
+export function __setDbForTests(next: PelviSaathiDB | null) {
   instance = next;
 }
 
@@ -308,7 +308,7 @@ export async function countRecords(): Promise<Record<TableName, number>> {
 /** Every localStorage key the app writes starts with this prefix. */
 export const LOCAL_STORAGE_PREFIX = "pelvisathi.";
 
-export const ERASED_EVENT = "pelvisathi:erased";
+export const ERASED_EVENT = "pelvisaathi:erased";
 
 /**
  * Erases everything this app stores on the device: every Dexie table (visits,

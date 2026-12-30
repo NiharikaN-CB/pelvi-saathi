@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * PelviSathi buttons (SPEC §2.3, §2.4, §2.5): 14px radius, ≥48px tall,
+ * PelviSaathi buttons (SPEC §2.3, §2.4, §2.5): 14px radius, ≥48px tall,
  * 150ms colour/scale feedback, teal focus ring from the global :focus-visible rule.
  */
 const buttonVariants = cva(

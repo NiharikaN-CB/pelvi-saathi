@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
-describe("cn (tailwind-merge with the PelviSathi type scale)", () => {
+describe("cn (tailwind-merge with the PelviSaathi type scale)", () => {
   it("keeps a text colour alongside a custom font-size class", () => {
     expect(cn("text-white", "text-body")).toBe("text-white text-body");
     expect(cn("text-body", "text-lead")).toBe("text-lead");

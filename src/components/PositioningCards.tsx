@@ -3,7 +3,7 @@ import { evidence } from "@/content";
 import { useT } from "@/i18n";
 import { T } from "@/i18n/T";
 
-/** "What PelviSathi is / is not" twin cards (SPEC §2.3, §6.1, §6.14). */
+/** "What PelviSaathi is / is not" twin cards (SPEC §2.3, §6.1, §6.14). */
 export const POSITIONING = evidence.items.positioning;
 
 export function PositioningList({ kind, keys }: { kind: "is" | "isNot"; keys: readonly string[] }) {

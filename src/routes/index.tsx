@@ -167,7 +167,7 @@ function HomePage() {
           </ul>
         </nav>
 
-        {/* What PelviSathi is / is not */}
+        {/* What PelviSaathi is / is not */}
         <section aria-labelledby="is-is-not" className="mt-10">
           <h2 id="is-is-not" className="text-h3 text-rose">
             {t(positioning.titleKey)}

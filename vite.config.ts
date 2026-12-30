@@ -17,7 +17,7 @@ import { VitePWA, type VitePluginPWAAPI } from "vite-plugin-pwa";
  */
 function generateServiceWorkerAfterPrerender(): Plugin {
   return {
-    name: "pelvisathi:pwa-after-prerender",
+    name: "pelvisaathi:pwa-after-prerender",
     apply: "build",
     enforce: "post",
     buildApp: {
@@ -33,7 +33,7 @@ function generateServiceWorkerAfterPrerender(): Plugin {
 }
 
 export default defineConfig({
-  // PelviSathi is a static, offline-first PWA with no server (SPEC §3, §9).
+  // PelviSaathi is a static, offline-first PWA with no server (SPEC §3, §9).
   // SPA mode prerenders a single HTML shell at build time; nitro (the server
   // runtime) is disabled so the build output is plain static files.
   nitro: false,
@@ -57,8 +57,8 @@ export default defineConfig({
       manifestFilename: "manifest.webmanifest",
       includeAssets: ["favicon.ico", "icons/apple-touch-icon.png"],
       manifest: {
-        name: "PelviSathi",
-        short_name: "PelviSathi",
+        name: "PelviSaathi",
+        short_name: "PelviSaathi",
         description:
           "A simple exercise aid that helps women practise pelvic-floor exercises with guidance during a home visit.",
         lang: "en",

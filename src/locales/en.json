@@ -1,8 +1,8 @@
 {
   "app": {
-    "name": "PelviSathi",
+    "name": "PelviSaathi",
     "description": "A simple exercise aid that helps women practise pelvic-floor exercises with guidance during a home visit.",
-    "loading": "Loading PelviSathi…"
+    "loading": "Loading PelviSaathi…"
   },
   "lang": {
     "en": "English",
@@ -189,7 +189,7 @@
         "title": "Setup",
         "intro": "What is in the kit:",
         "kit": {
-          "cushion": "The Sathi Seat: a soft air cushion",
+          "cushion": "The Saathi Seat: a soft air cushion",
           "tube": "A connecting tube",
           "dial": "A pressure dial",
           "cover": "A washable external cover",
@@ -339,7 +339,7 @@
       }
     },
     "evidence": {
-      "statement": "The exercise approach is supported by published guidance and research. PelviSathi's ability to improve technique or outcomes must be evaluated in a pilot.",
+      "statement": "The exercise approach is supported by published guidance and research. PelviSaathi's ability to improve technique or outcomes must be evaluated in a pilot.",
       "problem": {
         "eyebrow": "The problem",
         "title": "Leakage is common, and few women seek care.",
@@ -366,21 +366,21 @@
       "limitations": {
         "eyebrow": "Limitations",
         "title": "What we do not claim",
-        "seat": "The Sathi Seat is not validated against physiotherapist assessment. It is a training aid only.",
+        "seat": "The Saathi Seat is not validated against physiotherapist assessment. It is a training aid only.",
         "screening": "Screening is not diagnosis.",
         "simulation": "This app simulates the workflow.",
         "outcomes": "Outcome improvement is not yet claimed. The pilot is designed to test it."
       },
       "positioning": {
-        "title": "What PelviSathi is, and is not",
-        "isTitle": "PelviSathi is",
+        "title": "What PelviSaathi is, and is not",
+        "isTitle": "PelviSaathi is",
         "is": {
           "trainingAid": "A training aid for pelvic-floor exercise",
           "script": "A delivery script for ASHA visits",
           "multilingual": "Multilingual, low-literacy support",
           "referral": "A referral prompt for warning signs"
         },
-        "isNotTitle": "PelviSathi is not",
+        "isNotTitle": "PelviSaathi is not",
         "isNot": {
           "diagnostic": "A diagnostic device",
           "strength": "A measure of muscle strength",
@@ -390,7 +390,7 @@
       },
       "validation": {
         "eyebrow": "Validation plan",
-        "title": "How PelviSathi will be tested",
+        "title": "How PelviSaathi will be tested",
         "bench": {
           "title": "Bench testing",
           "body": "Check that the seat and dial give a consistent cue and are safe to use."
@@ -527,7 +527,7 @@
     },
     "erase": {
       "title": "Erase all data",
-      "intro": "Permanently remove every PelviSathi record from this device.",
+      "intro": "Permanently remove every PelviSaathi record from this device.",
       "button": "Erase all data",
       "step1Title": "Erase all data on this device?",
       "step1Lead": "This will permanently erase:",
@@ -585,7 +585,7 @@
       "eyebrow": "Step 1 · Before you begin",
       "scriptTitle": "Read this to her",
       "script": {
-        "purpose": "PelviSathi is a simple exercise aid. It helps women practise pelvic-floor exercises with guidance.",
+        "purpose": "PelviSaathi is a simple exercise aid. It helps women practise pelvic-floor exercises with guidance.",
         "voluntary": "Taking part is your choice.",
         "stop": "You can stop at any time.",
         "privacy": "We do not write down your name or phone number, and we do not take any photo."
@@ -643,7 +643,7 @@
     }
   },
   "seatDemo": {
-    "eyebrow": "Sathi Seat",
+    "eyebrow": "Saathi Seat",
     "standaloneLead": "Practise showing the seat and its cue before a visit.",
     "simulationTitle": "Simulation",
     "idle": "Choose a cue to show.",
@@ -665,7 +665,7 @@
     "printHint": "Each card prints on its own page, in the selected language, with the same wording as the app.",
     "backToCards": "Back to the cards",
     "continue": "Continue to plan",
-    "printDraft": "Draft — pending clinical review · PelviSathi v{{version}}"
+    "printDraft": "Draft — pending clinical review · PelviSaathi v{{version}}"
   },
   "plan": {
     "eyebrow": "12-week plan",
@@ -824,7 +824,7 @@
     "restart": "Restart demo",
     "sandbox": "Sandbox: nothing in this demo is saved.",
     "steps": {
-      "home": "The worker opens PelviSathi on her phone and starts a visit.",
+      "home": "The worker opens PelviSaathi on her phone and starts a visit.",
       "language": "She chooses the language the woman is most comfortable with.",
       "consent": "Before any question: privacy checks and consent. Demo participant agrees.",
       "questions": "Three screening questions. Every one must be answered.",

@@ -5,10 +5,10 @@ import { Blob } from "@/components/art/Blob";
 import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
-/** Sets the translated document title: "<page> · PelviSathi". */
+/** Sets the translated document title: "<page> · PelviSaathi". */
 export function useDocumentTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} · PelviSathi` : "PelviSathi";
+    document.title = title ? `${title} · PelviSaathi` : "PelviSaathi";
   }, [title]);
 }
 

@@ -40,7 +40,7 @@ export function PaperTracker({
       <header className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-black pb-2">
         <div>
           <h2 className="text-[18pt] font-bold" style={{ fontFamily: "inherit" }}>
-            PelviSathi · {t("plan.tracker.title")}
+            PelviSaathi · {t("plan.tracker.title")}
           </h2>
           <p className="text-[11pt]">{t(plan.items.summaryKey, PLAN_VALUES)}</p>
         </div>

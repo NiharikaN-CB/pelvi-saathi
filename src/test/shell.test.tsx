@@ -24,7 +24,7 @@ describe("app shell and Home", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: en.home.title }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /PelviSathi/ })[0]).toHaveAttribute("href", "/");
+    expect(screen.getAllByRole("link", { name: /PelviSaathi/ })[0]).toHaveAttribute("href", "/");
     const start = screen.getByRole("link", { name: en.home.startVisit });
     expect(start).toHaveAttribute("href", "/visit/start");
     const switchers = screen.getAllByRole("group", { name: en.lang.switcherLabel });

@@ -1,12 +1,12 @@
 <div align="center">
 
-# PelviSathi
+# PelviSaathi
 
 ### Bringing pelvic health support closer to every woman.
 
 *An affordable, community-led pelvic-floor exercise support system for ASHA home visits.*
 
-<img width="900" height="600" alt="PelviSathi banner" src="https://github.com/user-attachments/assets/da8aa514-2ea7-4f0b-b2eb-7b84978b8bc6" />
+<img width="900" height="600" alt="PelviSaathi banner" src="https://github.com/user-attachments/assets/da8aa514-2ea7-4f0b-b2eb-7b84978b8bc6" />
 
 
 [![Live Demo](https://img.shields.io/badge/demo-live-80C060?style=for-the-badge&logo=vercel&logoColor=white)](https://pelvi-saathi.vercel.app/)
@@ -32,7 +32,7 @@
 2. [Problem Statement](#-problem-statement)
 3. [Goals & Non-Goals](#-goals--non-goals)
 4. [Target Users & Personas](#-target-users--personas)
-5. [Solution: The PelviSathi Kit](#-solution-the-pelvisathi-kit)
+5. [Solution: The PelviSaathi Kit](#-solution-the-pelvisaathi-kit)
 6. [User Journey](#-user-journey)
 7. [Functional Requirements](#-functional-requirements)
 8. [Non-Functional Requirements](#-non-functional-requirements)
@@ -51,11 +51,11 @@
 
 ## Overview
 
-**PelviSathi** gives women correct, guided pelvic-floor exercise support at home, through the ASHA (Accredited Social Health Activist) visits that already happen. It has three parts:
+**PelviSaathi** gives women correct, guided pelvic-floor exercise support at home, through the ASHA (Accredited Social Health Activist) visits that already happen. It has three parts:
 
 | Component | Description |
 |---|---|
-| 🪑 **Sathi Seat** | A soft air cushion with an analog pressure dial that gives a visual technique cue. |
+| 🪑 **Saathi Seat** | A soft air cushion with an analog pressure dial that gives a visual technique cue. |
 | 🃏 **Picture cards** | Illustrated, low-literacy exercise steps in Kannada, Hindi and English. |
 | 📅 **12-week tracker** | A tick-box calendar for 8 contractions, 3 times a day (subject to clinical review). |
 | 📱 **ASHA web app** | A multilingual web app that guides each visit: screen, show, practise, check in and refer. |
@@ -111,13 +111,13 @@ A common women's health concern often goes unspoken.
 
 ---
 
-## Solution: The PelviSathi Kit
+## Solution: The PelviSaathi Kit
 
-### How the Sathi Seat works
+### How the Saathi Seat works
 
 ```mermaid
 flowchart LR
-    W([Woman sits on the Sathi Seat]) --> A{Action}
+    W([Woman sits on the Saathi Seat]) --> A{Action}
     A -->|Correct lift ↑| S[Needle stays steady]
     A -->|Bearing down / straining ↓| M[Needle moves: pressure rises]
     S --> G([Positive cue: keep going])
@@ -148,7 +148,7 @@ sequenceDiagram
     autonumber
     participant ASHA as 👩‍⚕️ ASHA (App)
     participant W as 🤱 Woman
-    participant Seat as 🪑 Sathi Seat
+    participant Seat as 🪑 Saathi Seat
     participant PHC as 🏥 PHC / Referral
     ASHA->>W: Choose language (EN / KN / HI)
     ASHA->>W: Three-question screening + warning signs
@@ -214,7 +214,7 @@ flowchart TB
     end
 
     subgraph Physical["🧰 Physical Kit (Analog)"]
-        SEAT[Sathi Seat<br/>Air cushion + dial]
+        SEAT[Saathi Seat<br/>Air cushion + dial]
         CARDS[Picture Cards]
         TRACK[12-week Paper Tracker]
     end
@@ -297,7 +297,7 @@ erDiagram
 
 ## Safety & Responsible Innovation
 
-| ✅ PelviSathi **is** | ❌ PelviSathi **is not** |
+| ✅ PelviSaathi **is** | ❌ PelviSaathi **is not** |
 |---|---|
 | A training aid for pelvic-floor exercise | A diagnostic device |
 | A delivery script for ASHA visits | A measure of muscle strength |
@@ -326,7 +326,7 @@ erDiagram
 
 ```mermaid
 timeline
-    title PelviSathi roadmap (all phases are future plans)
+    title PelviSaathi roadmap (all phases are future plans)
     Phase 1 : Refine prototype : Bench testing
     Phase 2 : Clinical guidance : Ethics approval
     Phase 3 : Seat vs physiotherapist agreement
@@ -335,7 +335,7 @@ timeline
     Phase 6 : Explore district integration
 ```
 
-**Core hypothesis:** Sathi Seat readings agree with a physiotherapist's assessment of a correct contraction.
+**Core hypothesis:** Saathi Seat readings agree with a physiotherapist's assessment of a correct contraction.
 
 | Stage | Focus |
 |---|---|
@@ -387,8 +387,8 @@ flowchart LR
 
 ```bash
 # Clone
-git clone https://github.com/<org>/pelvisathi.git
-cd pelvisathi
+git clone https://github.com/NiharikaN-CB/pelvi-saathi.git
+cd pelvi-saathi
 
 # Install
 npm install
@@ -403,7 +403,7 @@ npm run build && npm run preview
 ### Project structure (suggested)
 
 ```text
-pelvisathi/
+pelvi-saathi/
 ├── public/              # icons, manifest, static assets
 ├── src/
 │   ├── components/      # shared UI

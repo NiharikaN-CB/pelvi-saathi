@@ -52,7 +52,7 @@ export function Splash() {
         className="text-h3 text-rose"
         style={{ fontFamily: '"EB Garamond", Georgia, serif', fontWeight: 600 }}
       >
-        PelviSathi
+        PelviSaathi
       </p>
     </div>
   );

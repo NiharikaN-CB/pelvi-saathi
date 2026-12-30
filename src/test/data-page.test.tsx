@@ -2,16 +2,16 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, screen, within } from "@testing-library/react";
 
 import { renderApp } from "./renderApp";
-import { PelviSathiDB, __setDbForTests, countRecords, db, setSetting, TABLE_NAMES } from "@/db";
+import { PelviSaathiDB, __setDbForTests, countRecords, db, setSetting, TABLE_NAMES } from "@/db";
 import { setLanguage } from "@/i18n";
 import { uuid } from "@/lib/ids";
 import en from "@/locales/en.json";
 import { toast } from "sonner";
 
-let testDb: PelviSathiDB;
+let testDb: PelviSaathiDB;
 
 beforeEach(async () => {
-  testDb = new PelviSathiDB(`test-${uuid()}`);
+  testDb = new PelviSaathiDB(`test-${uuid()}`);
   await testDb.open();
   __setDbForTests(testDb);
 });

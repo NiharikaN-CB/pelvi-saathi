@@ -1,4 +1,4 @@
-# LOVABLE MASTER PROMPT — PelviSathi (ASHA-facing PWA)
+# LOVABLE MASTER PROMPT — PelviSaathi (ASHA-facing PWA)
 
 Build the complete, working application described below. This is not a landing page or marketing site. It is a multi-screen, offline-capable, multilingual Progressive Web App for frontline health workers. All buttons, forms, flows, filters and data operations must actually work end to end. Where clinical wording or logic still needs approval, build the full mechanism, load the content from a config file, and label that content as "Draft: pending clinical review". Do not leave a function unbuilt.
 
@@ -8,10 +8,10 @@ Read this whole prompt before you start. Sections 4 (Safety rules) and 9 (Data a
 
 ## 1. Purpose and vision
 
-**PelviSathi** is a low-cost pelvic-floor exercise support system for women in India. It is delivered by ASHA workers and other trained frontline health workers during visits that already happen: postnatal home visits, hospital discharge counselling and women's self-help group meetings.
+**PelviSaathi** is a low-cost pelvic-floor exercise support system for women in India. It is delivered by ASHA workers and other trained frontline health workers during visits that already happen: postnatal home visits, hospital discharge counselling and women's self-help group meetings.
 
 The full system has four parts:
-1. **Sathi Seat.** An external soft air cushion connected to a pressure dial. It gives a visual cue to help a woman notice bearing down or straining while she practises. It is a training aid only, its accuracy is not validated, and it is external use only.
+1. **Saathi Seat.** An external soft air cushion connected to a pressure dial. It gives a visual cue to help a woman notice bearing down or straining while she practises. It is a training aid only, its accuracy is not validated, and it is external use only.
 2. **Picture cards.** Illustrated, step-by-step exercise instructions in Kannada, Hindi and English.
 3. **12-week tracker.** A tick-box calendar: 8 contractions, 3 times daily, for 12 weeks (subject to clinical review).
 4. **ASHA workflow.** Screen → Show → Practise → Check in → Refer.
@@ -28,7 +28,7 @@ The full system has four parts:
 
 **Product description (use this wording on Home):** "A simple exercise aid that helps women practise pelvic-floor exercises with guidance during a home visit."
 
-**Positioning, enforced everywhere:** PelviSathi is an exercise-training aid and care-navigation support tool. It is **not** a diagnostic device, **not** a measure of muscle strength, **not** a treatment or cure for incontinence, and **not** clinically validated yet. It does not replace a clinician.
+**Positioning, enforced everywhere:** PelviSaathi is an exercise-training aid and care-navigation support tool. It is **not** a diagnostic device, **not** a measure of muscle strength, **not** a treatment or cure for incontinence, and **not** clinically validated yet. It does not replace a clinician.
 
 **Users and roles** (there are no login accounts; roles are distinguished by screen, not by authentication):
 - **ASHA / frontline worker** (primary user). Runs visits and check-ins, demonstrates the seat and cards.
@@ -40,7 +40,7 @@ The full system has four parts:
 
 ---
 
-## 2. Design system (from the PelviSathi pitch deck)
+## 2. Design system (from the PelviSaathi pitch deck)
 
 The visual identity is **soft, warm, botanical and feminine, but credible**. It should feel like a printed community-health booklet that has been carefully designed, not like a SaaS dashboard or a generic AI template. Key elements: cream paper background, fresh leaf-green and blush-pink colour blocks, coral serif headlines, organic blob shapes, a single-line face drawn in coral, pink blossoms with green leaves, and a small green "starburst / splat" flower motif.
 
@@ -57,8 +57,8 @@ Define these as CSS variables and Tailwind theme colours. Use semantic names.
 | `rose` | `#E26B71` | Display headlines ≥24px, line-art, numbered step circles, decorative strokes |
 | `rose-deep` | `#B5424B` | Coral text at body size, links, eyebrow labels on cream (5.3:1) |
 | `rose-button` | `#C2505A` | Primary button fill with white text (4.6:1) |
-| `teal` | `#1E5A5C` | Outline borders (for example the "PelviSathi is" card), text on `blush` (5.3:1), focus rings |
-| `rust` | `#C4623F` | Border of the "PelviSathi is not" card, and warning/referral accents (always with an icon and text) |
+| `teal` | `#1E5A5C` | Outline borders (for example the "PelviSaathi is" card), text on `blush` (5.3:1), focus rings |
+| `rust` | `#C4623F` | Border of the "PelviSaathi is not" card, and warning/referral accents (always with an icon and text) |
 | `ink` | `#2F3B35` | Default body text on cream (11.4:1) |
 | `leaf-deep` | `#15684E` | Leaf shading in illustrations only |
 
@@ -110,7 +110,7 @@ All text must meet WCAG AA (4.5:1 for body text, 3:1 for text ≥24px). Pure `ro
 - **React + Vite + TypeScript**, Tailwind CSS, shadcn/ui (restyled to the tokens above), React Router.
 - **i18next + react-i18next**, with JSON resource files per language: `en`, `kn`, `hi`.
 - **IndexedDB through Dexie.js** for all records. This is the only data store. `localStorage` holds only the UI language and demo-mode flag (or put those in Dexie too).
-- **vite-plugin-pwa (Workbox)**: precache the app shell, fonts, i18n files, content JSON and card illustrations, and provide an installable manifest (name "PelviSathi", theme colour `#8CCE68`, background `#FFFDE5`). After first load, the app must work fully offline.
+- **vite-plugin-pwa (Workbox)**: precache the app shell, fonts, i18n files, content JSON and card illustrations, and provide an installable manifest (name "PelviSaathi", theme colour `#8CCE68`, background `#FFFDE5`). After first load, the app must work fully offline.
 - **Web Speech API (`speechSynthesis`)** for an optional "Read aloud" button on instruction screens. Use it only if a voice for the active language exists; otherwise hide the button. Do not show it as broken.
 - **NO backend, NO Supabase, NO authentication, NO cloud database, NO third-party analytics, trackers, error-reporting SDKs or CDN fonts.** The PRD explicitly scopes cloud patient records and sync out of this MVP. Personal records must make no network requests. Do not add Lovable Cloud or Supabase integration even if prompted by defaults.
 - **Content separated from UI code** (a maintainability requirement). All clinical and safety content lives in versioned files under `src/content/`:
@@ -140,7 +140,7 @@ All text must meet WCAG AA (4.5:1 for body text, 3:1 for text ≥24px). Pure `ro
 4. **Any warning sign blocks the exercise path.** If one or more warning signs is ticked, there is no button, link, back-door or deep link that reaches seat demonstration, picture cards, plan issue or tracker for that visit. The worker sees referral guidance only. Direct navigation to `/visit/seat` and the steps after it must redirect to `/visit/refer` when the visit is flagged. (FR-VIS-04, FR-PLAN-05)
 5. **Approved referral wording** (Appendix A): "A warning sign is present. Do not start the exercise programme; refer to the PHC doctor or locally approved care pathway."
 6. **Seat wording:** never "measures strength", "accuracy", "diagnoses", "score" or "reading of muscle". Approved description: "An external training aid that provides a pressure cue intended to help identify bearing down/straining. It is not a diagnostic device." (FR-SEAT-04)
-7. **Evidence wording:** "The exercise approach is supported by published guidance and research. PelviSathi's ability to improve technique or outcomes must be evaluated in a pilot."
+7. **Evidence wording:** "The exercise approach is supported by published guidance and research. PelviSaathi's ability to improve technique or outcomes must be evaluated in a pilot."
 8. **Demo data wording:** "Demo figures are fictional and shown for demonstration only. Real entries are displayed separately."
 9. **Missed days are never shamed.** Use encouraging "pick up where you left off" language. (FR-PLAN-04)
 10. **The red-flag message appears on relevant screens:** the warning-sign step, the referral screen, the check-in, the plan page and every picture card footer. It reads: "If you notice a bulge or lump, pelvic pain or blood in urine — stop and see the PHC doctor."
@@ -176,7 +176,7 @@ All text must meet WCAG AA (4.5:1 for body text, 3:1 for text ≥24px). Pure `ro
 | `*` | Friendly 404 with a link back to Home |
 
 ### 5.2 Global chrome
-- **Header (all screens):** PelviSathi wordmark (EB Garamond, `rose`) with a small starburst; the **language switcher** as a three-option pill segmented control: `English | ಕನ್ನಡ | हिन्दी`. The active language is visibly filled (FR-LANG-01). Also an "Offline ready" status dot (green when the service worker is active, with a tooltip).
+- **Header (all screens):** PelviSaathi wordmark (EB Garamond, `rose`) with a small starburst; the **language switcher** as a three-option pill segmented control: `English | ಕನ್ನಡ | हिन्दी`. The active language is visibly filled (FR-LANG-01). Also an "Offline ready" status dot (green when the service worker is active, with a tooltip).
 - **Mobile bottom navigation (≤767px):** Home · Visit · Check-in · Plan · More. "More" opens a sheet with Seat demo, Picture cards, Dashboard, Evidence, Data & privacy, Demo mode, Content status.
 - **Tablet/desktop:** top navigation with the same destinations. Group "Supervisor" (Dashboard) and "Learn" (Evidence, Seat demo, Picture cards) as menus.
 - **During a visit,** hide the bottom nav and show a **visit header**: the step circles (Screen → Show → Practise → Refer as applicable), an "End visit" button (it asks for confirmation, discards in-progress answers, and returns Home), and Back.
@@ -193,13 +193,13 @@ All text must meet WCAG AA (4.5:1 for body text, 3:1 for text ≥24px). Pure `ro
 - **Secondary action grid** (2×2 on mobile, 4 across on desktop), each a tile with an icon, title and one-line description: **Seat demo**, **12-week plan**, **Check-in**, **Demo mode (3 minutes)** (the last only if the flag is on).
 - Tertiary links: Evidence · Dashboard · Data & privacy.
 - If an **unfinished visit draft** exists, show a `blush` banner: "An unfinished visit was found from [relative time]. Resume or Discard". Discard asks for confirmation.
-- A short "What PelviSathi is / is not" strip (twin cards, collapsed to an accordion on mobile):
+- A short "What PelviSaathi is / is not" strip (twin cards, collapsed to an accordion on mobile):
   - **Is:** a training aid for pelvic-floor exercise; a delivery script for ASHA visits; multilingual, low-literacy support; a referral prompt for warning signs.
   - **Is not:** a diagnostic device; a measure of muscle strength; a treatment or cure for incontinence; clinically validated (yet).
 - Footer line: "Data stays on this device. No names, phone numbers or photos are collected." with a link to `/data`.
 
 ### 6.2 Visit step 1: Before you begin (`/visit/start`) (FR-VIS-03)
-- The worker reads out the purpose (short script, with "Read aloud" if available): what PelviSathi is, that it is voluntary, that she can stop at any time, and that no name, phone number or photo is recorded.
+- The worker reads out the purpose (short script, with "Read aloud" if available): what PelviSaathi is, that it is voluntary, that she can stop at any time, and that no name, phone number or photo is recorded.
 - **Privacy checklist** (each item must be ticked before continuing): "We are in a private place, or others have stepped away." "I will ask the questions gently and privately."
 - **Consent question:** "Does she agree to continue?" with Yes / No pills.
   - **No:** show a respectful closing screen ("Thank her. She can ask for this support at any later visit.") and end the visit. **No record is saved.**
@@ -347,8 +347,8 @@ An editorial layout in deck style: eyebrow labels, serif headlines, `leaf` and `
   - "Only ~20% of 220 affected women in Chandigarh had consulted any health service." (Singh A, Jain V, Kumari S, Indian J Med Sci, 2008.)
 - **The missing link:** "Only 49% performed a correct contraction after brief verbal instruction; 25% used a technique that could worsen leakage." (Bump RC et al., Am J Obstet Gynecol, 1991.)
 - **Guideline dose:** "8 contractions, 3 times a day, for 12 weeks" (from the plan, referencing NICE NG123, 2019) and the Cochrane review (Dumoulin et al., 2018) supporting pelvic-floor muscle training for stress urinary incontinence. Include the approved evidence wording (§4.7).
-- **Limitations:** the Sathi Seat is not validated against physiotherapist assessment and is a training aid only; screening is not diagnosis; the MVP simulates the workflow; outcome improvement is not yet claimed and the pilot is designed to test it.
-- **What PelviSathi is / is not:** the twin cards.
+- **Limitations:** the Saathi Seat is not validated against physiotherapist assessment and is a training aid only; screening is not diagnosis; the MVP simulates the workflow; outcome improvement is not yet claimed and the pilot is designed to test it.
+- **What PelviSaathi is / is not:** the twin cards.
 - **Validation plan:** four cards (bench testing; clinical and ethics review; seat vs physiotherapist; pilot outcomes) and the core hypothesis line.
 - **References list** (all from the PRD): Singh et al. (Indian Journal of Urology, 2013); Singh et al. (Indian Journal of Medical Sciences, 2008); Mandge and Dehmubed (International Journal of Community Medicine and Public Health); Garg et al. (BMC Urology, 2024); Dumoulin et al. (Cochrane Review, 2018); NICE NG123 (2019); Bump et al. (American Journal of Obstetrics and Gynecology, 1991); Brown et al. (Annals of Internal Medicine, 2006); Avery et al. (Neurourology and Urodynamics, 2004); MoHFW Home Based Newborn Care progress reporting (FY 2023–24).
 - Do not add statistics that are not listed here.
@@ -510,7 +510,7 @@ checkins:      id (pk, uuid), participantCode, createdAt, weekNumber,
 - Cloud sync, any backend, FastAPI/PostgreSQL, Supabase, user accounts or login, or a cloud patient-record platform.
 - Automated diagnosis, AI-generated treatment plans, personalised dosing, or severity scoring.
 - Any claim of validated seat accuracy or of measuring muscle strength.
-- The digital Sathi Seat v2 (ESP32 sensor / Web Serial / Bluetooth logging), pilot analytics (ICIQ-UI, bladder diary, Cohen's kappa), and analytics export. These are future items. Do not stub them in the UI.
+- The digital Saathi Seat v2 (ESP32 sensor / Web Serial / Bluetooth logging), pilot analytics (ICIQ-UI, bladder diary, Cohen's kappa), and analytics export. These are future items. Do not stub them in the UI.
 - Third-party analytics or trackers.
 
 ## 13. Open decisions — implemented as provisional, config-driven defaults (do not hard-code; keep them editable in `src/content/`)

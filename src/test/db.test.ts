@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
-  PelviSathiDB,
+  PelviSaathiDB,
   SCHEMA,
   TABLE_NAMES,
   __setDbForTests,
@@ -35,10 +35,10 @@ import en from "@/locales/en.json";
 import kn from "@/locales/kn.json";
 import hi from "@/locales/hi.json";
 
-let testDb: PelviSathiDB;
+let testDb: PelviSaathiDB;
 
 beforeEach(async () => {
-  testDb = new PelviSathiDB(`test-${uuid()}`);
+  testDb = new PelviSaathiDB(`test-${uuid()}`);
   await testDb.open();
   __setDbForTests(testDb);
   window.localStorage.clear();
@@ -301,7 +301,7 @@ describe("erase all data (FR-DATA-03)", () => {
     for (const table of TABLE_NAMES) expect(before[table], table).toBeGreaterThan(0);
 
     let erasedEvent = false;
-    window.addEventListener("pelvisathi:erased", () => (erasedEvent = true), { once: true });
+    window.addEventListener("pelvisaathi:erased", () => (erasedEvent = true), { once: true });
     await eraseAllData();
 
     const after = await countRecords();

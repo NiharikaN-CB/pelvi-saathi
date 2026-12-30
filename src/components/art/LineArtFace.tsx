@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Original single-line coral drawing of a calm woman's profile (SPEC §2.3).
- * Drawn for PelviSathi; not derived from stock art. Decorative.
+ * Drawn for PelviSaathi; not derived from stock art. Decorative.
  */
 export function LineArtFace({ className }: { className?: string }) {
   return (

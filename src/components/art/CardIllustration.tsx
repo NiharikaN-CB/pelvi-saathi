@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /**
  * Original flat illustrations for the picture cards (SPEC §6.8): a simple,
  * modest, culturally neutral seated figure with one visual cue per step.
- * Drawn for PelviSathi; no photographs, no stock art.
+ * Drawn for PelviSaathi; no photographs, no stock art.
  */
 export type IllustrationId =
   "position" | "breathe" | "lift" | "relax" | "avoid" | "repeat" | "lift-cue";

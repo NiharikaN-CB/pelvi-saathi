@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { clearFinishingVisit, finishVisit, isFinishingVisit } from "@/components/visit/finishVisit";
-import { emptyDraftData, PelviSathiDB, __setDbForTests, type DraftRecord } from "@/db";
+import { emptyDraftData, PelviSaathiDB, __setDbForTests, type DraftRecord } from "@/db";
 import { uuid } from "@/lib/ids";
 
 const ROOT = resolve(__dirname, "../..");
@@ -71,9 +71,9 @@ describe("no free-text fields anywhere (FR-DATA-02)", () => {
 });
 
 describe("PWA manifest (SPEC §3)", () => {
-  it("is named PelviSathi with the brand theme and background colours and installable icons", () => {
+  it("is named PelviSaathi with the brand theme and background colours and installable icons", () => {
     const cfg = readFileSync(resolve(ROOT, "vite.config.ts"), "utf8");
-    expect(cfg).toContain(`name: "PelviSathi"`);
+    expect(cfg).toContain(`name: "PelviSaathi"`);
     expect(cfg).toContain(`theme_color: "#8CCE68"`);
     expect(cfg).toContain(`background_color: "#FFFDE5"`);
     expect(cfg).toMatch(/icon-192\.png[\s\S]*icon-512\.png[\s\S]*maskable/);
@@ -83,7 +83,7 @@ describe("PWA manifest (SPEC §3)", () => {
 
 describe("finishing a visit", () => {
   it("holds the step guard while saving and releases it on the done screen or on failure", async () => {
-    const db = new PelviSathiDB(`test-${uuid()}`);
+    const db = new PelviSaathiDB(`test-${uuid()}`);
     await db.open();
     __setDbForTests(db);
     const draft: DraftRecord = {

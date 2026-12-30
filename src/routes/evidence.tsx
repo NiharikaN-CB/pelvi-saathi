@@ -93,7 +93,7 @@ function EvidencePage() {
         </ul>
       </Section>
 
-      {/* What PelviSathi is / is not */}
+      {/* What PelviSaathi is / is not */}
       <Section eyebrow={t("evidencePage.positioningEyebrow")} title={t(POSITIONING.titleKey)}>
         <div className="grid gap-4 md:grid-cols-2">
           <PositioningCard kind="is" titleKey={POSITIONING.isTitleKey} keys={POSITIONING.isKeys} />
